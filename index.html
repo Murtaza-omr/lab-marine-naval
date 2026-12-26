@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="marine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 30 — مختبر الهندسة البحرية ومعمارية السفن | Marine Engineering &amp; Naval Architecture Lab</title>
+<link rel="canonical" href="https://murtaza-omr.github.io/lab-marine-naval/">
+<meta property="og:url" content="https://murtaza-omr.github.io/lab-marine-naval/">
+<meta property="og:type" content="website">
+<meta name="description" content="Interactive bilingual marine engineering and naval architecture lab: hydrostatics and initial stability, ITTC-57 resistance and powering, propeller coefficients and cavitation screening, deep-water waves and simplified seakeeping response, rudder and berthing energy, and strict sea-trial speed-power CSV regression. Simplified and empirical models labelled. Educational only, not ship design, classification or safety certification.">
+<style>
+:root{--bg:#050914;--bg2:#0a1226;--card:rgba(16,28,54,.72);--card2:rgba(20,36,68,.85);--line:rgba(125,211,252,.28);--txt:#eef6ff;--mut:#a9bedd;--em:#34d399;--cy:#7dd3fc;--vi:#c084fc;--red:#ef4444;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(192,132,252,.22),transparent 60%),radial-gradient(900px 550px at 8% 0%,rgba(52,211,153,.16),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 90px;position:relative;z-index:1}
+a{color:var(--cy)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 4px}
+.brand{font-weight:800;letter-spacing:.06em;font-size:.86rem;color:var(--cy)}
+.brand small{display:block;color:var(--mut);letter-spacing:0;font-weight:600}
+.langbtns{display:flex;gap:8px}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:linear-gradient(120deg,rgba(52,211,153,.25),rgba(125,211,252,.25),rgba(192,132,252,.28),rgba(52,211,153,.25));background-size:220% 100%;color:var(--txt);border-radius:12px;padding:9px 16px;font:inherit;font-weight:700;animation:flow 7s linear infinite;transition:transform .18s,box-shadow .18s}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(125,211,252,.28)}
+button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--em)}
+@keyframes flow{to{background-position:220% 0}}
+.hero{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(8,15,34,.78);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 42px rgba(125,211,252,.14)}
+.hero::before{content:"";position:absolute;inset:0;padding:2px;border-radius:24px;background:conic-gradient(from var(--ang,0deg),var(--em),var(--cy),var(--vi),var(--em));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinang 9s linear infinite;pointer-events:none}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spinang{to{--ang:360deg}}
+#heroCanvas{display:block;width:100%;height:300px}
+.heroTxt{padding:6px 22px 22px;text-align:center}
+h1{margin:4px 0 6px;font-size:clamp(1.7rem,5.4vw,3.1rem);line-height:1.25;background:linear-gradient(100deg,var(--em),var(--cy),var(--vi),var(--em));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 14px rgba(125,211,252,.35))}
+.sub{color:var(--mut);max-width:860px;margin:0 auto}
+.credit{font-weight:800;color:var(--em);margin-top:10px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+nav.toc a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:rgba(16,28,54,.7);font-size:.9rem;font-weight:700;transition:transform .18s,box-shadow .18s}
+nav.toc a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(52,211,153,.3)}
+section.card,.dash{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:18px 0;backdrop-filter:blur(14px) saturate(1.35);box-shadow:0 12px 34px rgba(0,0,0,.38);position:relative;overflow:hidden}
+section.card::before,.dash::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--cy),var(--vi),var(--em));background-size:220% 100%;animation:flow 6s linear infinite}
+h2{margin:2px 0 8px;font-size:clamp(1.2rem,3.4vw,1.6rem);display:flex;align-items:center;gap:10px}
+h2 .ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(125,211,252,.14);border:1px solid var(--line)}
+h2 svg{width:24px;height:24px;stroke:var(--cy);fill:none;stroke-width:1.7;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(8deg)}}
+.desc{color:var(--mut);margin:4px 0 10px}
+.eq{direction:ltr;text-align:center;font-family:Georgia,"Times New Roman",serif;background:rgba(5,10,24,.65);border:1px dashed rgba(125,211,252,.4);border-radius:12px;padding:9px 12px;margin:10px 0;color:#d9f6ff;overflow-x:auto;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-weight:700;font-size:.92rem}
+.field .unit{color:var(--mut);font-weight:600;font-size:.82rem}
+input,select,textarea{min-width:0;background:rgba(5,10,24,.82);color:var(--txt);border:1.5px solid #7dd3fc;border-radius:10px;padding:9px 11px;font:inherit;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+.checkrow{display:flex;align-items:center;gap:9px;font-weight:700;padding-top:24px}
+.checkrow input{width:20px;height:20px;accent-color:var(--em)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.res{background:var(--card2);border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:10px 13px}
+.res .k{color:var(--mut);font-size:.86rem;font-weight:700}
+.res .v{font-size:1.22rem;font-weight:800;background:linear-gradient(100deg,#a7f3d0,var(--cy),#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word}
+.res .u{color:var(--mut);font-size:.82rem;font-weight:700}
+.warn{border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.1);color:#fde68a;border-radius:12px;padding:9px 13px;margin:10px 0}
+.warn:empty{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.note{color:var(--mut);font-size:.92rem;border-inline-start:3px solid var(--vi);padding-inline-start:11px;margin:10px 0}
+canvas.chart{display:block;width:100%;height:230px;background:rgba(5,10,24,.55);border:1px solid rgba(125,211,252,.2);border-radius:14px;margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px;margin:12px 0}
+.kpi{background:var(--card2);border:1px solid rgba(125,211,252,.25);border-radius:16px;padding:12px;position:relative;overflow:hidden;animation:pulseGlow 4.5s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:1.2s}.kpi:nth-child(3n+1){animation-delay:2.1s}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(125,211,252,0)}50%{box-shadow:0 0 20px rgba(125,211,252,.32)}}
+.kpi .k{color:var(--mut);font-size:.82rem;font-weight:800;min-height:2.4em}
+.kpi .v{font-size:1.28rem;font-weight:900;background:linear-gradient(100deg,#a7f3d0,var(--cy),#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word}
+.kpi .u{color:var(--mut);font-size:.8rem;font-weight:700}
+.kpi.changed{animation:kpiPop .65s ease}
+@keyframes kpiPop{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+.log{background:rgba(5,10,24,.6);border:1px solid rgba(125,211,252,.2);border-radius:14px;padding:10px 16px;max-height:170px;overflow:auto}
+.log li{margin:4px 0;color:var(--mut);font-size:.92rem}
+.log time{color:var(--cy);font-weight:700}
+.bars{margin:12px 0;display:grid;gap:9px}
+.barRow{display:grid;grid-template-columns:minmax(120px,220px) 1fr minmax(86px,auto);gap:10px;align-items:center;font-size:.9rem}
+.barTrack{height:18px;background:rgba(5,10,24,.75);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.barFill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--em),var(--cy),var(--vi));background-size:200% 100%;animation:flow 5s linear infinite;transition:width .5s ease;min-width:0}
+.tblWrap{overflow-x:auto;border:1px solid rgba(125,211,252,.22);border-radius:14px;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.9rem}
+th,td{padding:7px 10px;border-bottom:1px solid rgba(125,211,252,.15);text-align:start;white-space:nowrap}
+th{color:var(--cy);background:rgba(10,20,44,.85)}
+textarea{min-height:130px;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:16px}
+.btnRow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);text-align:center}
+footer .big{color:var(--txt);font-weight:800}
+.heroTxt a,footer a{text-decoration:underline;text-underline-offset:3px}
+.skip{position:absolute;inset-inline-start:10px;top:-60px;z-index:80;background:#0a1226;padding:10px 16px;border-radius:10px}
+.skip:focus{top:10px}
+/* Sabouna AI */
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);box-shadow:0 12px 30px rgba(239,68,68,.5);z-index:60;display:grid;place-items:center;padding:0;animation:none}
+#sabBtn:hover{transform:scale(1.07)}
+.eyes{display:flex;gap:11px}
+.eye{width:15px;height:19px;background:#fff;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.pupil{width:7px;height:9px;background:#111827;border-radius:50%;transition:transform .08s linear}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:16px;width:min(92vw,390px);max-height:min(72vh,600px);display:none;flex-direction:column;background:rgba(8,15,34,.97);border:1px solid var(--line);border-radius:20px;z-index:61;box-shadow:0 22px 55px rgba(0,0,0,.6);overflow:hidden}
+#sabPanel.open{display:flex;animation:sabIn .3s ease}
+@keyframes sabIn{from{opacity:.35;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+#sabHead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(100deg,rgba(239,68,68,.35),rgba(192,132,252,.3));font-weight:900}
+#sabClose{padding:8px 14px;min-height:44px;min-width:44px;border-radius:9px}
+#sabQuick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 2px}
+#sabQuick button{font-size:.82rem;padding:10px 12px;min-height:44px;border-radius:999px}
+#sabMsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:150px}
+.msg{max-width:88%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-end;background:rgba(52,211,153,.24);border:1px solid rgba(52,211,153,.45)}
+.msg.bot{align-self:flex-start;background:rgba(125,211,252,.15);border:1px solid rgba(125,211,252,.35)}
+#sabForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#sabForm input{flex:1}
+@media (max-width:560px){
+ .wrap{padding:10px 9px 90px}
+ .topbar{padding:4px 2px;gap:6px}.brand{font-size:.76rem}.langbtns button{padding:7px 12px;min-height:44px}
+ #heroCanvas{height:168px}
+ .heroTxt{padding:2px 12px 14px}.heroTxt h1{font-size:1.45rem}.sub{font-size:.92rem}
+ table{min-width:0}th,td{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+ .eq{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+ .kpis{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+ .barRow{grid-template-columns:1fr;gap:4px}
+ section.card,.dash{padding:14px 12px}
+ .checkrow{padding-top:2px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+canvas.chart.orbit{height:340px}
+@media (forced-colors:active){
+ h1,.res .v,.kpi .v{color:CanvasText;background:none;-webkit-background-clip:border-box;background-clip:border-box;filter:none}
+}
+</style>
+<style>
+.tblWrap{overflow-x:auto}.warn{color:var(--amber);font-weight:700}.ok{color:var(--em);font-weight:700}.note{color:var(--mut);font-size:.92rem}
+.eq{font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left;background:rgba(5,9,20,.55);border:1px solid var(--line);border-radius:12px;padding:10px 14px;overflow-x:auto;white-space:nowrap}
+@media(max-width:560px){#heroCanvas{height:168px}.eq{white-space:normal;overflow-wrap:anywhere;word-break:break-word}}
+.visuallyHidden{position:absolute!important;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#csvFile:focus-visible+label[for="csvFile"],.btnRow:has(#csvFile:focus-visible) label[for="csvFile"]{outline:3px solid var(--amber);outline-offset:2px}
+#sabPanel{overflow-y:auto}#sabMsgs{min-height:90px}
+#scrollProg{position:fixed;top:0;left:0;height:4px;width:100%;z-index:90;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--em),var(--cy),var(--vi));pointer-events:none}
+section.card,.dash{transition:transform .25s ease}
+@media(prefers-reduced-motion:reduce){#scrollProg{display:none}}
+</style>
+</head>
+<body>
+<div id="scrollProg" aria-hidden="true"></div>
+<a class="skip" href="#dashboard" data-ar="تخطَّ إلى لوحة التحكم" data-en="Skip to dashboard">تخطَّ إلى لوحة التحكم</a>
+<div class="wrap">
+<div class="topbar"><div class="brand">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS<small data-ar="LAB 30 — الهندسة البحرية ومعمارية السفن" data-en="LAB 30 — Marine Engineering &amp; Naval Architecture">LAB 30 — الهندسة البحرية ومعمارية السفن</small></div>
+<div class="langbtns" role="group" aria-label="Language / اللغة"><button type="button" id="langAr" aria-pressed="true">العربية</button><button type="button" id="langEn" aria-pressed="false">English</button></div></div>
+<header class="hero"><canvas id="heroCanvas" aria-hidden="true"></canvas><div class="heroTxt">
+<h1 data-ar="مختبر الهندسة البحرية ومعمارية السفن" data-en="Marine Engineering &amp; Naval Architecture Lab">مختبر الهندسة البحرية ومعمارية السفن</h1>
+<p class="sub" data-ar="مختبر جامعي تفاعلي: الهيدروستاتيكا والاستقرار الابتدائي، المقاومة والقدرة بخط الاحتكاك ITTC-57، معاملات الرفّاص وفحص التكهف، أمواج المياه العميقة واستجابة مبسطة للحركة، قوة الدفة وطاقة الرسو، وانحدار سرعة–قدرة صارم من ملف تجارب بحرية CSV — بحسابات حقيقية وحدود نموذج موثقة ونماذج مبسطة/تجريبية موسومة صراحة. تعليمي فقط: ليس تصميم سفن ولا تصنيفاً ولا شهادة سلامة." data-en="An interactive university lab: hydrostatics and initial stability, resistance and powering with the ITTC-57 friction line, propeller coefficients and cavitation screening, deep-water waves and simplified motion response, rudder force and berthing energy, and strict sea-trial speed–power CSV regression — with real mathematics, documented model limits and explicitly labelled simplified/empirical models. Educational only: not ship design, classification or safety certification.">مختبر جامعي تفاعلي: الهيدروستاتيكا والاستقرار الابتدائي، المقاومة والقدرة بخط الاحتكاك ITTC-57، معاملات الرفّاص وفحص التكهف، أمواج المياه العميقة واستجابة مبسطة للحركة، قوة الدفة وطاقة الرسو، وانحدار سرعة–قدرة صارم من ملف تجارب بحرية CSV — بحسابات حقيقية وحدود نموذج موثقة ونماذج مبسطة/تجريبية موسومة صراحة. تعليمي فقط: ليس تصميم سفن ولا تصنيفاً ولا شهادة سلامة.</p>
+<p class="credit"><span data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</span> · Developer: MURTAZA</p>
+<p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة للمختبرات" data-en="Unified labs platform">المنصة الموحدة للمختبرات</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a> · <a href="https://github.com/Murtaza-omr/lab-marine-naval" data-ar="المستودع" data-en="Repository">المستودع</a></p>
+</div></header>
+<nav class="toc" aria-label="Sections / الأقسام">
+<a href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+<a href="#hydro" data-ar="١ الهيدروستاتيكا والاستقرار" data-en="1 Hydrostatics &amp; stability">١ الهيدروستاتيكا والاستقرار</a>
+<a href="#resistance" data-ar="٢ المقاومة والقدرة" data-en="2 Resistance &amp; powering">٢ المقاومة والقدرة</a>
+<a href="#propeller" data-ar="٣ الرفّاص" data-en="3 Propeller">٣ الرفّاص</a>
+<a href="#waves" data-ar="٤ الأمواج والحركة" data-en="4 Waves &amp; seakeeping">٤ الأمواج والحركة</a>
+<a href="#maneuver" data-ar="٥ المناورة والرسو" data-en="5 Maneuvering &amp; berthing">٥ المناورة والرسو</a>
+<a href="#csv" data-ar="٦ تجارب بحرية CSV" data-en="6 Sea-trial CSV">٦ تجارب بحرية CSV</a>
+<a href="#refs" data-ar="المعادلات والمراجع" data-en="Equations &amp; references">المعادلات والمراجع</a>
+</nav>
+<main id="main">
+<section class="dash" id="dashboard" aria-labelledby="dashboard-title" tabindex="-1"><h2 id="dashboard-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg></span><span data-ar="لوحة التحكم الحية" data-en="Live dashboard">لوحة التحكم الحية</span></h2>
+<p class="desc" data-ar="١٤ مؤشراً محسوباً لحظياً من مدخلات الأقسام الستة. المدخلات غير الصالحة تخفي مؤشراتها بدل عرض قيم قديمة." data-en="14 indicators computed live from the six sections' inputs. Invalid inputs hide their indicators instead of showing stale values.">١٤ مؤشراً محسوباً لحظياً من مدخلات الأقسام الستة. المدخلات غير الصالحة تخفي مؤشراتها بدل عرض قيم قديمة.</p>
+<div class="kpis">
+<div class="kpi"><div class="k" data-ar="الإزاحة (كتلة)" data-en="Displacement (mass)">الإزاحة (كتلة)</div><div class="v" id="kDisp">—</div><div class="u">t</div></div>
+<div class="kpi"><div class="k" data-ar="ارتفاع الميتاسنتر GM" data-en="Metacentric height GM">ارتفاع الميتاسنتر GM</div><div class="v" id="kGM">—</div><div class="u">m</div></div>
+<div class="kpi"><div class="k" data-ar="طن لكل سم غاطس TPC" data-en="Tonnes per cm immersion TPC">طن لكل سم غاطس TPC</div><div class="v" id="kTPC">—</div><div class="u">t/cm</div></div>
+<div class="kpi"><div class="k" data-ar="ذراع الاستقامة GZ عند زاوية الميل (تقريب زاوية صغيرة)" data-en="Righting arm GZ at heel angle (small-angle approx.)">ذراع الاستقامة GZ عند زاوية الميل (تقريب زاوية صغيرة)</div><div class="v" id="kGZ">—</div><div class="u">m</div></div>
+<div class="kpi"><div class="k" data-ar="المقاومة الكلية" data-en="Total resistance">المقاومة الكلية</div><div class="v" id="kRt">—</div><div class="u">kN</div></div>
+<div class="kpi"><div class="k" data-ar="قدرة العمود المطلوبة" data-en="Required shaft power">قدرة العمود المطلوبة</div><div class="v" id="kShaft">—</div><div class="u">MW</div></div>
+<div class="kpi"><div class="k" data-ar="عدد فرود Fn" data-en="Froude number Fn">عدد فرود Fn</div><div class="v" id="kFn">—</div><div class="u">—</div></div>
+<div class="kpi"><div class="k" data-ar="معامل التقدم J للرفّاص" data-en="Propeller advance ratio J">معامل التقدم J للرفّاص</div><div class="v" id="kJ">—</div><div class="u">—</div></div>
+<div class="kpi"><div class="k" data-ar="كفاءة المياه المفتوحة η₀" data-en="Open-water efficiency η₀">كفاءة المياه المفتوحة η₀</div><div class="v" id="kEta0">—</div><div class="u">—</div></div>
+<div class="kpi"><div class="k" data-ar="طول الموجة (مياه عميقة)" data-en="Wavelength (deep water)">طول الموجة (مياه عميقة)</div><div class="v" id="kLambda">—</div><div class="u">m</div></div>
+<div class="kpi"><div class="k" data-ar="دورة اللقاء مع الموجة" data-en="Wave encounter period">دورة اللقاء مع الموجة</div><div class="v" id="kTe">—</div><div class="u">s</div></div>
+<div class="kpi"><div class="k" data-ar="قوة الدفة" data-en="Rudder force">قوة الدفة</div><div class="v" id="kRudder">—</div><div class="u">kN</div></div>
+<div class="kpi"><div class="k" data-ar="طاقة الرسو" data-en="Berthing energy">طاقة الرسو</div><div class="v" id="kBerth">—</div><div class="u">kJ</div></div>
+<div class="kpi"><div class="k" data-ar="أس انحدار القدرة b في P=a·Vᵇ (CSV)" data-en="Power-law exponent b in P=a·Vᵇ (CSV)">أس انحدار القدرة b في P=a·Vᵇ (CSV)</div><div class="v" id="kCsvB">—</div><div class="u">—</div></div>
+</div>
+<div class="btnRow"><button type="button" id="expJson" data-ar="تصدير النتائج JSON" data-en="Export results JSON">تصدير النتائج JSON</button><button type="button" id="expCsv" data-ar="تصدير النتائج CSV" data-en="Export results CSV">تصدير النتائج CSV</button></div>
+<h3 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h3><ul class="log" id="eventLog" aria-live="polite"></ul>
+</section>
+<section class="card" id="hydro" aria-labelledby="hydro-title"><h2 id="hydro-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l2 3h14l2-3M5 17V9l7-5 7 5v8M2 21c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0"/></svg></span><span data-ar="١ — الهيدروستاتيكا والاستقرار الابتدائي" data-en="1 — Hydrostatics &amp; initial stability">١ — الهيدروستاتيكا والاستقرار الابتدائي</span></h2>
+<p class="desc" data-ar="حجم الإزاحة من الأبعاد ومعامل الامتلاء، ومساحة خط الماء، وTPC وبدل المياه العذبة، وGM من KB وBM وKG. عزم قصور خط الماء تقريب موسوم بمعامل شكل تدخله أنت، وGZ تقريب زاوية صغيرة فقط." data-en="Displaced volume from dimensions and block coefficient, waterplane area, TPC and fresh-water allowance, and GM from KB, BM and KG. Waterplane inertia is a labelled approximation with your shape factor, and GZ is a small-angle approximation only.">حجم الإزاحة من الأبعاد ومعامل الامتلاء، ومساحة خط الماء، وTPC وبدل المياه العذبة، وGM من KB وBM وKG. عزم قصور خط الماء تقريب موسوم بمعامل شكل تدخله أنت، وGZ تقريب زاوية صغيرة فقط.</p>
+<div class="eq" data-ar="∇ = L·B·T·Cb · Δ[t] = ρ∇/1000 · Awp = L·B·Cwp · TPC[t/cm] = ρ·Awp/100000 (ρ بوحدة kg/m³) · FWA = Δ/(4·TPC) · I_T ≈ k·L·B³/12 · BM = I_T/∇ · GM = KB+BM−KG · GZ ≈ GM·sinθ (زاوية صغيرة θ)" data-en="∇ = L·B·T·Cb · Δ[t] = ρ∇/1000 · Awp = L·B·Cwp · TPC[t/cm] = ρ·Awp/100000 (ρ in kg/m³) · FWA = Δ/(4·TPC) · I_T ≈ k·L·B³/12 · BM = I_T/∇ · GM = KB+BM−KG · GZ ≈ GM·sinθ (small θ)">∇ = L·B·T·Cb · Δ[t] = ρ∇/1000 · Awp = L·B·Cwp · TPC[t/cm] = ρ·Awp/100000 (ρ بوحدة kg/m³) · FWA = Δ/(4·TPC) · I_T ≈ k·L·B³/12 · BM = I_T/∇ · GM = KB+BM−KG · GZ ≈ GM·sinθ (زاوية صغيرة θ)</div>
+<div class="ctl"><div class="field"><label for="hL" data-ar="الطول L" data-en="Length L">الطول L</label><input id="hL" type="number" value="120" step="any" inputmode="decimal" aria-describedby="hL-unit hWarn"><span class="unit" id="hL-unit">m</span></div><div class="field"><label for="hB" data-ar="العرض B" data-en="Beam B">العرض B</label><input id="hB" type="number" value="20" step="any" inputmode="decimal" aria-describedby="hB-unit hWarn"><span class="unit" id="hB-unit">m</span></div><div class="field"><label for="hT" data-ar="الغاطس T" data-en="Draft T">الغاطس T</label><input id="hT" type="number" value="8" step="any" inputmode="decimal" aria-describedby="hT-unit hWarn"><span class="unit" id="hT-unit">m</span></div><div class="field"><label for="hCb" data-ar="معامل الامتلاء Cb" data-en="Block coefficient Cb">معامل الامتلاء Cb</label><input id="hCb" type="number" value="0.75" step="any" inputmode="decimal" aria-describedby="hCb-unit hWarn"><span class="unit" id="hCb-unit">0–1</span></div><div class="field"><label for="hCwp" data-ar="معامل خط الماء Cwp" data-en="Waterplane coefficient Cwp">معامل خط الماء Cwp</label><input id="hCwp" type="number" value="0.88" step="any" inputmode="decimal" aria-describedby="hCwp-unit hWarn"><span class="unit" id="hCwp-unit">0–1</span></div><div class="field"><label for="hRho" data-ar="كثافة الماء ρ" data-en="Water density ρ">كثافة الماء ρ</label><input id="hRho" type="number" value="1025" step="any" inputmode="decimal" aria-describedby="hRho-unit hWarn"><span class="unit" id="hRho-unit">kg/m³</span></div><div class="field"><label for="hKB" data-ar="ارتفاع مركز الطفو KB (مدخل)" data-en="Centre of buoyancy height KB (input)">ارتفاع مركز الطفو KB (مدخل)</label><input id="hKB" type="number" value="4.2" step="any" inputmode="decimal" aria-describedby="hKB-unit hWarn"><span class="unit" id="hKB-unit">m</span></div><div class="field"><label for="hKG" data-ar="ارتفاع مركز الثقل KG" data-en="Centre of gravity height KG">ارتفاع مركز الثقل KG</label><input id="hKG" type="number" value="7.5" step="any" inputmode="decimal" aria-describedby="hKG-unit hWarn"><span class="unit" id="hKG-unit">m</span></div><div class="field"><label for="hK" data-ar="معامل شكل عزم خط الماء k (تقريب موسوم)" data-en="Waterplane inertia shape factor k (labelled approx.)">معامل شكل عزم خط الماء k (تقريب موسوم)</label><input id="hK" type="number" value="0.9" step="any" inputmode="decimal" aria-describedby="hK-unit hWarn"><span class="unit" id="hK-unit">0–1</span></div><div class="field"><label for="hHeel" data-ar="زاوية الميل θ" data-en="Heel angle θ">زاوية الميل θ</label><input id="hHeel" type="number" value="10" step="any" inputmode="decimal" aria-describedby="hHeel-unit hWarn"><span class="unit" id="hHeel-unit">deg</span></div></div>
+<div class="warn" id="hWarn"></div>
+<div class="results"><div class="res"><div class="k" data-ar="حجم الإزاحة ∇" data-en="Displaced volume ∇">حجم الإزاحة ∇</div><div class="v" id="rVol">—</div><div class="u">m³</div></div><div class="res"><div class="k" data-ar="الإزاحة (كتلة)" data-en="Displacement (mass)">الإزاحة (كتلة)</div><div class="v" id="rDisp">—</div><div class="u">t</div></div><div class="res"><div class="k" data-ar="مساحة خط الماء Awp" data-en="Waterplane area Awp">مساحة خط الماء Awp</div><div class="v" id="rAwp">—</div><div class="u">m²</div></div><div class="res"><div class="k" data-ar="طن لكل سم TPC" data-en="Tonnes per cm TPC">طن لكل سم TPC</div><div class="v" id="rTPC">—</div><div class="u">t/cm</div></div><div class="res"><div class="k" data-ar="بدل المياه العذبة FWA" data-en="Fresh-water allowance FWA">بدل المياه العذبة FWA</div><div class="v" id="rFWA">—</div><div class="u">mm</div></div><div class="res"><div class="k" data-ar="عزم قصور خط الماء I_T (تقريب k)" data-en="Waterplane inertia I_T (k approx.)">عزم قصور خط الماء I_T (تقريب k)</div><div class="v" id="rIT">—</div><div class="u">m⁴</div></div><div class="res"><div class="k" data-ar="نصف قطر الميتاسنتر BM" data-en="Metacentric radius BM">نصف قطر الميتاسنتر BM</div><div class="v" id="rBM">—</div><div class="u">m</div></div><div class="res"><div class="k" data-ar="ارتفاع الميتاسنتر GM" data-en="Metacentric height GM">ارتفاع الميتاسنتر GM</div><div class="v" id="rGM">—</div><div class="u">m</div></div><div class="res"><div class="k" data-ar="حكم الاستقرار الابتدائي" data-en="Initial-stability verdict">حكم الاستقرار الابتدائي</div><div class="v" id="rVerdict">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="ذراع الاستقامة GZ ≈ GM·sinθ (زاوية صغيرة)" data-en="Righting arm GZ ≈ GM·sinθ (small angle)">ذراع الاستقامة GZ ≈ GM·sinθ (زاوية صغيرة)</div><div class="v" id="rGZ">—</div><div class="u">m</div></div><div class="res"><div class="k" data-ar="عزم الاستقامة Δ·g·GZ" data-en="Righting moment Δ·g·GZ">عزم الاستقامة Δ·g·GZ</div><div class="v" id="rMoment">—</div><div class="u">MN·m</div></div></div>
+<canvas class="chart" id="chartHeel" role="img" aria-label="Righting arm versus heel angle chart / رسم ذراع الاستقامة مقابل زاوية الميل"></canvas>
+<p class="note" data-ar="حدود: GM يقيس الاستقرار الابتدائي فقط قرب الوضع القائم؛ لا منحنى GZ كاملاً ولا معايير طاقة/طقس ولا أثر سطح حر أو تحميل. تقريب GZ صالح للزوايا الصغيرة فقط (تحذير فوق نحو ١٠°) ولا يمتد لزوايا كبيرة؛ الرسم مقصوص عند ±١٥° مع تظليل نطاق الصلاحية ±١٠°، ونقطة الميل خارج ±١٥° تُثبَّت عند الحافة مع تنبيه. KB وk مدخلان منك لا محسوبان من شكل بدن." data-en="Limits: GM measures initial stability near upright only; no full GZ curve, energy/weather criteria, free-surface or loading effects. The GZ approximation holds for small angles only (warning above about 10°) and must not be extended to large angles; the chart is clipped to ±15° with the ±10° validity band shaded, and a heel point beyond ±15° is clamped to the edge with a note. KB and k are your inputs, not computed from a hull form.">حدود: GM يقيس الاستقرار الابتدائي فقط قرب الوضع القائم؛ لا منحنى GZ كاملاً ولا معايير طاقة/طقس ولا أثر سطح حر أو تحميل. تقريب GZ صالح للزوايا الصغيرة فقط (تحذير فوق نحو ١٠°) ولا يمتد لزوايا كبيرة. KB وk مدخلان منك لا محسوبان من شكل بدن.</p>
+</section>
+<section class="card" id="resistance" aria-labelledby="resistance-title"><h2 id="resistance-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18c3-2 6-2 9 0s6 2 9 0M5 15l2-6h9l3 6M12 9V4"/></svg></span><span data-ar="٢ — المقاومة والقدرة (ITTC-57)" data-en="2 — Resistance &amp; powering (ITTC-57)">٢ — المقاومة والقدرة (ITTC-57)</span></h2>
+<p class="desc" data-ar="احتكاك بخط ITTC-57 مع عامل شكل، ومقاومة متبقية بمعامل Cr تدخله أنت، وإضافة هواء/ملحقات كنسبة، ثم قدرة فعالة وعمود. سرعة البدن قاعدة تجريبية موسومة لا حد فيزيائي." data-en="Friction from the ITTC-57 line with a form factor, residuary resistance from your Cr, an air/appendage percentage allowance, then effective and shaft power. Hull speed is a labelled empirical rule, not a physical limit.">احتكاك بخط ITTC-57 مع عامل شكل، ومقاومة متبقية بمعامل Cr تدخله أنت، وإضافة هواء/ملحقات كنسبة، ثم قدرة فعالة وعمود. سرعة البدن قاعدة تجريبية موسومة لا حد فيزيائي.</p>
+<div class="eq">Re = V·Lwl/ν · Cf = 0.075/(log₁₀Re−2)² (ITTC-57) · Rf = ½ρSV²Cf · Rt = [(1+k)Rf + ½ρSV²Cr]·(1+allow%) · PE = Rt·V · PS = PE/ηD · Fn = V/√(g·Lwl)</div>
+<div class="ctl"><div class="field"><label for="rV" data-ar="السرعة V" data-en="Speed V">السرعة V</label><input id="rV" type="number" value="15" step="any" inputmode="decimal" aria-describedby="rV-unit rWarn"><span class="unit" id="rV-unit">kn</span></div><div class="field"><label for="rLwl" data-ar="طول خط الماء Lwl" data-en="Waterline length Lwl">طول خط الماء Lwl</label><input id="rLwl" type="number" value="115" step="any" inputmode="decimal" aria-describedby="rLwl-unit rWarn"><span class="unit" id="rLwl-unit">m</span></div><div class="field"><label for="rS" data-ar="السطح المبلل S" data-en="Wetted surface S">السطح المبلل S</label><input id="rS" type="number" value="4200" step="any" inputmode="decimal" aria-describedby="rS-unit rWarn"><span class="unit" id="rS-unit">m²</span></div><div class="field"><label for="rNu" data-ar="اللزوجة الحركية ν" data-en="Kinematic viscosity ν">اللزوجة الحركية ν</label><input id="rNu" type="number" value="1.19e-6" step="any" inputmode="decimal" aria-describedby="rNu-unit rWarn"><span class="unit" id="rNu-unit">m²/s</span></div><div class="field"><label for="rForm" data-ar="عامل الشكل (1+k)" data-en="Form factor (1+k)">عامل الشكل (1+k)</label><input id="rForm" type="number" value="1.15" step="any" inputmode="decimal" aria-describedby="rForm-unit rWarn"><span class="unit" id="rForm-unit">≥1</span></div><div class="field"><label for="rCr" data-ar="معامل المقاومة المتبقية Cr (مدخل)" data-en="Residuary coefficient Cr (input)">معامل المقاومة المتبقية Cr (مدخل)</label><input id="rCr" type="number" value="0.0012" step="any" inputmode="decimal" aria-describedby="rCr-unit rWarn"><span class="unit" id="rCr-unit">—</span></div><div class="field"><label for="rAllow" data-ar="إضافة هواء/ملحقات" data-en="Air/appendage allowance">إضافة هواء/ملحقات</label><input id="rAllow" type="number" value="5" step="any" inputmode="decimal" aria-describedby="rAllow-unit rWarn"><span class="unit" id="rAllow-unit">%</span></div><div class="field"><label for="rEtaD" data-ar="الكفاءة الدفعية ηD" data-en="Propulsive efficiency ηD">الكفاءة الدفعية ηD</label><input id="rEtaD" type="number" value="0.65" step="any" inputmode="decimal" aria-describedby="rEtaD-unit rWarn"><span class="unit" id="rEtaD-unit">0–1</span></div><div class="field"><label for="rRho" data-ar="كثافة الماء ρ" data-en="Water density ρ">كثافة الماء ρ</label><input id="rRho" type="number" value="1025" step="any" inputmode="decimal" aria-describedby="rRho-unit rWarn"><span class="unit" id="rRho-unit">kg/m³</span></div></div>
+<div class="warn" id="rWarn"></div>
+<div class="results"><div class="res"><div class="k" data-ar="السرعة" data-en="Speed">السرعة</div><div class="v" id="rVms">—</div><div class="u">m/s</div></div><div class="res"><div class="k" data-ar="عدد رينولدز Re" data-en="Reynolds number Re">عدد رينولدز Re</div><div class="v" id="rRe">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="معامل الاحتكاك Cf (ITTC-57)" data-en="Friction coefficient Cf (ITTC-57)">معامل الاحتكاك Cf (ITTC-57)</div><div class="v" id="rCf">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="مقاومة الاحتكاك Rf" data-en="Frictional resistance Rf">مقاومة الاحتكاك Rf</div><div class="v" id="rRf">—</div><div class="u">kN</div></div><div class="res"><div class="k" data-ar="المقاومة المتبقية ½ρSV²Cr" data-en="Residuary resistance ½ρSV²Cr">المقاومة المتبقية ½ρSV²Cr</div><div class="v" id="rRres">—</div><div class="u">kN</div></div><div class="res"><div class="k" data-ar="المقاومة الكلية Rt" data-en="Total resistance Rt">المقاومة الكلية Rt</div><div class="v" id="rRt">—</div><div class="u">kN</div></div><div class="res"><div class="k" data-ar="القدرة الفعالة PE" data-en="Effective power PE">القدرة الفعالة PE</div><div class="v" id="rPE">—</div><div class="u">MW</div></div><div class="res"><div class="k" data-ar="قدرة العمود PS" data-en="Shaft power PS">قدرة العمود PS</div><div class="v" id="rPS">—</div><div class="u">MW</div></div><div class="res"><div class="k" data-ar="عدد فرود Fn" data-en="Froude number Fn">عدد فرود Fn</div><div class="v" id="rFn">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="سرعة البدن التجريبية 1.34√Lwl(ft) (موسومة)" data-en="Empirical hull speed 1.34√Lwl(ft) (labelled)">سرعة البدن التجريبية 1.34√Lwl(ft) (موسومة)</div><div class="v" id="rHull">—</div><div class="u">kn</div></div></div>
+<canvas class="chart" id="chartPower" role="img" aria-label="Resistance and shaft power versus speed chart / رسم المقاومة وقدرة العمود مقابل السرعة"></canvas>
+<p class="note" data-ar="حدود: Cr وعامل الشكل والسطح المبلل مدخلات منك — لا تنبؤ بمقاومة بدن حقيقي دون بيانات نموذج/سفينة. خط ITTC-57 خط ارتباط احتكاكي قياسي لا قياس، ويفترض نظاماً مضطرباً: تحت Re<10⁶ تُعلَّم النتائج غير صالحة مع تحذير. سرعة البدن 1.34√Lwl قاعدة تجريبية لأبدان إزاحة تقليدية، تُتجاوز عملياً ولا تصلح للأبدان الانزلاقية/النحيفة." data-en="Limits: Cr, form factor and wetted surface are your inputs — no real-hull resistance prediction without model/ship data. The ITTC-57 line is a standard friction correlation line, not a measurement, and assumes a turbulent regime: below Re<1e6 results are flagged invalid with a warning. Hull speed 1.34√Lwl is an empirical rule for conventional displacement hulls, routinely exceeded and invalid for planing/slender hulls.">حدود: Cr وعامل الشكل والسطح المبلل مدخلات منك — لا تنبؤ بمقاومة بدن حقيقي دون بيانات نموذج/سفينة. خط ITTC-57 خط ارتباط احتكاكي قياسي لا قياس. سرعة البدن 1.34√Lwl قاعدة تجريبية لأبدان إزاحة تقليدية، تُتجاوز عملياً ولا تصلح للأبدان الانزلاقية/النحيفة.</p>
+</section>
+<section class="card" id="propeller" aria-labelledby="propeller-title"><h2 id="propeller-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4"/><path d="M12 9.6C10 6 10 3 12 2c2 1 2 4 0 7.6M14.4 12c3.6-2 6.6-2 7.6 0-1 2-4 2-7.6 0M12 14.4c2 3.6 2 6.6 0 7.6-2-1-2-4 0-7.6M9.6 12C6 14 3 14 2 12c1-2 4-2 7.6 0"/></svg></span><span data-ar="٣ — الرفّاص ومعاملاته وفحص التكهف" data-en="3 — Propeller coefficients &amp; cavitation screening">٣ — الرفّاص ومعاملاته وفحص التكهف</span></h2>
+<p class="desc" data-ar="سرعة تقدم ومعامل تقدم وانزلاق ظاهري وحقيقي، ودفع وعزم وقدرة من KT وKQ تدخلهما أنت، وكفاءة مياه مفتوحة، وعدد تكهف كفحص أولي موسوم فقط." data-en="Advance speed and ratio, apparent and real slip, thrust, torque and power from your KT and KQ, open-water efficiency, and a cavitation number as labelled screening only.">سرعة تقدم ومعامل تقدم وانزلاق ظاهري وحقيقي، ودفع وعزم وقدرة من KT وKQ تدخلهما أنت، وكفاءة مياه مفتوحة، وعدد تكهف كفحص أولي موسوم فقط.</p>
+<div class="eq">Va = V(1−w) · J = Va/(nD) · T = KT·ρn²D⁴ · Q = KQ·ρn²D⁵ · PD = 2πnQ · η₀ = J·KT/(2π·KQ) · σ_Va = (patm+ρgh−pv)/(½ρVa²)</div>
+<div class="ctl"><div class="field"><label for="pV" data-ar="سرعة السفينة V" data-en="Ship speed V">سرعة السفينة V</label><input id="pV" type="number" value="15" step="any" inputmode="decimal" aria-describedby="pV-unit pWarn"><span class="unit" id="pV-unit">kn</span></div><div class="field"><label for="pD" data-ar="قطر الرفّاص D" data-en="Propeller diameter D">قطر الرفّاص D</label><input id="pD" type="number" value="5" step="any" inputmode="decimal" aria-describedby="pD-unit pWarn"><span class="unit" id="pD-unit">m</span></div><div class="field"><label for="pPitch" data-ar="خطوة الرفّاص P" data-en="Propeller pitch P">خطوة الرفّاص P</label><input id="pPitch" type="number" value="4.5" step="any" inputmode="decimal" aria-describedby="pPitch-unit pWarn"><span class="unit" id="pPitch-unit">m</span></div><div class="field"><label for="pRpm" data-ar="سرعة الدوران n" data-en="Shaft speed n">سرعة الدوران n</label><input id="pRpm" type="number" value="110" step="any" inputmode="decimal" aria-describedby="pRpm-unit pWarn"><span class="unit" id="pRpm-unit">rpm</span></div><div class="field"><label for="pWake" data-ar="كسر الأثر w" data-en="Wake fraction w">كسر الأثر w</label><input id="pWake" type="number" value="0.25" step="any" inputmode="decimal" aria-describedby="pWake-unit pWarn"><span class="unit" id="pWake-unit">0–<1</span></div><div class="field"><label for="pKT" data-ar="معامل الدفع KT (مدخل)" data-en="Thrust coefficient KT (input)">معامل الدفع KT (مدخل)</label><input id="pKT" type="number" value="0.18" step="any" inputmode="decimal" aria-describedby="pKT-unit pWarn"><span class="unit" id="pKT-unit">—</span></div><div class="field"><label for="pKQ" data-ar="معامل العزم KQ (مدخل)" data-en="Torque coefficient KQ (input)">معامل العزم KQ (مدخل)</label><input id="pKQ" type="number" value="0.028" step="any" inputmode="decimal" aria-describedby="pKQ-unit pWarn"><span class="unit" id="pKQ-unit">—</span></div><div class="field"><label for="pH" data-ar="عمق محور الرفّاص h" data-en="Propeller shaft immersion h">عمق محور الرفّاص h</label><input id="pH" type="number" value="3" step="any" inputmode="decimal" aria-describedby="pH-unit pWarn"><span class="unit" id="pH-unit">m</span></div><div class="field"><label for="pPatm" data-ar="الضغط الجوي patm" data-en="Atmospheric pressure patm">الضغط الجوي patm</label><input id="pPatm" type="number" value="101325" step="any" inputmode="decimal" aria-describedby="pPatm-unit pWarn"><span class="unit" id="pPatm-unit">Pa</span></div><div class="field"><label for="pPv" data-ar="ضغط بخار الماء pv" data-en="Water vapour pressure pv">ضغط بخار الماء pv</label><input id="pPv" type="number" value="1700" step="any" inputmode="decimal" aria-describedby="pPv-unit pWarn"><span class="unit" id="pPv-unit">Pa</span></div><div class="field"><label for="pRho" data-ar="كثافة الماء ρ" data-en="Water density ρ">كثافة الماء ρ</label><input id="pRho" type="number" value="1025" step="any" inputmode="decimal" aria-describedby="pRho-unit pWarn"><span class="unit" id="pRho-unit">kg/m³</span></div></div>
+<div class="warn" id="pWarn"></div>
+<div class="results"><div class="res"><div class="k" data-ar="سرعة التقدم Va" data-en="Advance speed Va">سرعة التقدم Va</div><div class="v" id="rVa">—</div><div class="u">m/s</div></div><div class="res"><div class="k" data-ar="معامل التقدم J" data-en="Advance ratio J">معامل التقدم J</div><div class="v" id="rJ">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="نسبة الخطوة P/D" data-en="Pitch ratio P/D">نسبة الخطوة P/D</div><div class="v" id="rPD">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="الانزلاق الظاهري (nP−V)/nP" data-en="Apparent slip (nP−V)/nP">الانزلاق الظاهري (nP−V)/nP</div><div class="v" id="rSlipA">—</div><div class="u">%</div></div><div class="res"><div class="k" data-ar="الانزلاق الحقيقي (nP−Va)/nP" data-en="Real slip (nP−Va)/nP">الانزلاق الحقيقي (nP−Va)/nP</div><div class="v" id="rSlipR">—</div><div class="u">%</div></div><div class="res"><div class="k" data-ar="الدفع T" data-en="Thrust T">الدفع T</div><div class="v" id="rThrust">—</div><div class="u">kN</div></div><div class="res"><div class="k" data-ar="العزم Q" data-en="Torque Q">العزم Q</div><div class="v" id="rTorque">—</div><div class="u">kN·m</div></div><div class="res"><div class="k" data-ar="قدرة الرفّاص الممتصة PD" data-en="Absorbed propeller power PD">قدرة الرفّاص الممتصة PD</div><div class="v" id="rPDpow">—</div><div class="u">MW</div></div><div class="res"><div class="k" data-ar="كفاءة المياه المفتوحة η₀" data-en="Open-water efficiency η₀">كفاءة المياه المفتوحة η₀</div><div class="v" id="rEta0">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="عدد التكهف σ_Va (فحص أولي موسوم)" data-en="Cavitation number σ_Va (labelled screening)">عدد التكهف σ_Va (فحص أولي موسوم)</div><div class="v" id="rSigma">—</div><div class="u">—</div></div></div>
+<canvas class="chart" id="chartProp" role="img" aria-label="Thrust and efficiency versus shaft speed at labelled constant coefficients chart / رسم الدفع والكفاءة مقابل سرعة الدوران بمعاملات ثابتة موسومة"></canvas>
+<p class="note" data-ar="حدود: KT وKQ ثابتان كما أدخلتهما — في الواقع يتغيران مع J وشكل الشفرات؛ الرسم بمعاملات ثابتة تعليمي موسوم. σ_Va فحص أولي فقط مبني على Va: أعمى عن تحميل الشفرات وسرعة الطرف وتوزيع الأثر، فلا يثبت غياب التكهف ولا يغني عن معايير تحميل شفرة/نفق تكهف. η₀ فوق ١ تعني معاملات غير متسقة فيزيائياً، ومنحنى η₀ في الرسم مقصوص عند ١ (المنطقة فوق ١ مستحيلة ومحذوفة)." data-en="Limits: KT and KQ are held constant as entered — in reality they vary with J and blade geometry; the constant-coefficient chart is labelled educational. σ_Va is Va-based screening only: blind to blade loading, tip speed and wake distribution, so it does not prove cavitation-free operation nor replace blade-loading criteria/cavitation-tunnel work. η₀ above 1 means physically inconsistent coefficients, and the η₀ chart curve is clipped at 1 (the impossible region above 1 is excluded).">حدود: KT وKQ ثابتان كما أدخلتهما — في الواقع يتغيران مع J وشكل الشفرات؛ الرسم بمعاملات ثابتة تعليمي موسوم. σ فحص أولي فقط: لا يثبت غياب التكهف ولا يغني عن معايير تحميل شفرة/نفق تكهف. η₀ فوق ١ تعني معاملات غير متسقة فيزيائياً.</p>
+</section>
+<section class="card" id="waves" aria-labelledby="waves-title"><h2 id="waves-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 14c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 19c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M4 10V5h11l-2 3 2 2"/></svg></span><span data-ar="٤ — الأمواج والحركة (مياه عميقة، نموذج مبسط)" data-en="4 — Waves &amp; seakeeping (deep water, simplified model)">٤ — الأمواج والحركة (مياه عميقة، نموذج مبسط)</span></h2>
+<p class="desc" data-ar="علاقة تشتت المياه العميقة، وحدة الموجة مقابل حد الانكسار التقريبي، وتردد اللقاء بحسب الاتجاه، ودورة الارتفاع الطبيعية، وتكبير استجابة مذبذب أحادي درجة الحرية موسوم كمبسط." data-en="Deep-water dispersion relation, wave steepness against the approximate breaking limit, encounter frequency by heading, heave natural period, and labelled simplified single-degree-of-freedom response magnification.">علاقة تشتت المياه العميقة، وحدة الموجة مقابل حد الانكسار التقريبي، وتردد اللقاء بحسب الاتجاه، ودورة الارتفاع الطبيعية، وتكبير استجابة مذبذب أحادي درجة الحرية موسوم كمبسط.</p>
+<div class="eq" data-ar="λ = gT²/2π · c = λ/T · cg = c/2 · k = 2π/λ · ω = 2π/T · ωe = ω + kV (مقابلة)، ω − kV (لاحقة)، ω (جانبية) · Te = 2π/|ωe| · Tn,heave = 2π√((m+a33)/(ρgAwp)) · r = |ωe|/ωn · M_SDOF = 1/√((1−r²)²+(2ζr)²)" data-en="λ = gT²/2π · c = λ/T · cg = c/2 · k = 2π/λ · ω = 2π/T · ωe = ω + kV (head), ω − kV (following), ω (beam) · Te = 2π/|ωe| · Tn,heave = 2π√((m+a33)/(ρgAwp)) · r = |ωe|/ωn · M_SDOF = 1/√((1−r²)²+(2ζr)²)">λ = gT²/2π · c = λ/T · cg = c/2 · k = 2π/λ · ω = 2π/T · ωe = ω + kV (مقابلة)، ω − kV (لاحقة)، ω (جانبية) · Te = 2π/|ωe| · Tn,heave = 2π√((m+a33)/(ρgAwp)) · r = |ωe|/ωn · M_SDOF = 1/√((1−r²)²+(2ζr)²)</div>
+<div class="ctl"><div class="field"><label for="wT" data-ar="دورة الموجة T" data-en="Wave period T">دورة الموجة T</label><input id="wT" type="number" value="8" step="any" inputmode="decimal" aria-describedby="wT-unit wWarn"><span class="unit" id="wT-unit">s</span></div><div class="field"><label for="wH" data-ar="ارتفاع الموجة H" data-en="Wave height H">ارتفاع الموجة H</label><input id="wH" type="number" value="3" step="any" inputmode="decimal" aria-describedby="wH-unit wWarn"><span class="unit" id="wH-unit">m</span></div><div class="field"><label for="wV" data-ar="سرعة السفينة V" data-en="Ship speed V">سرعة السفينة V</label><input id="wV" type="number" value="15" step="any" inputmode="decimal" aria-describedby="wV-unit wWarn"><span class="unit" id="wV-unit">kn</span></div><div class="field"><label for="wMass" data-ar="كتلة السفينة m" data-en="Ship mass m">كتلة السفينة m</label><input id="wMass" type="number" value="14760000" step="any" inputmode="decimal" aria-describedby="wMass-unit wWarn"><span class="unit" id="wMass-unit">kg</span></div><div class="field"><label for="wAdded" data-ar="كسر الكتلة المضافة a33/m" data-en="Added-mass fraction a33/m">كسر الكتلة المضافة a33/m</label><input id="wAdded" type="number" value="0.8" step="any" inputmode="decimal" aria-describedby="wAdded-unit wWarn"><span class="unit" id="wAdded-unit">—</span></div><div class="field"><label for="wAwp" data-ar="مساحة خط الماء Awp" data-en="Waterplane area Awp">مساحة خط الماء Awp</label><input id="wAwp" type="number" value="2112" step="any" inputmode="decimal" aria-describedby="wAwp-unit wWarn"><span class="unit" id="wAwp-unit">m²</span></div><div class="field"><label for="wRho" data-ar="كثافة الماء ρ" data-en="Water density ρ">كثافة الماء ρ</label><input id="wRho" type="number" value="1025" step="any" inputmode="decimal" aria-describedby="wRho-unit wWarn"><span class="unit" id="wRho-unit">kg/m³</span></div><div class="field"><label for="wZeta" data-ar="نسبة التخميد ζ" data-en="Damping ratio ζ">نسبة التخميد ζ</label><input id="wZeta" type="number" value="0.08" step="any" inputmode="decimal" aria-describedby="wZeta-unit wWarn"><span class="unit" id="wZeta-unit">—</span></div><div class="field"><label for="wHeading" data-ar="اتجاه الموجة بالنسبة للسفينة" data-en="Wave heading relative to ship">اتجاه الموجة بالنسبة للسفينة</label><select id="wHeading" aria-describedby="wHeading-unit wWarn"><option value="head" data-ar="مقابلة (رأسية)" data-en="Head seas">مقابلة (رأسية)</option><option value="following" data-ar="خلفية (لاحقة)" data-en="Following seas">خلفية (لاحقة)</option><option value="beam" data-ar="جانبية" data-en="Beam seas">جانبية</option></select><span class="unit" id="wHeading-unit">—</span></div></div>
+<div class="warn" id="wWarn"></div>
+<div class="results"><div class="res"><div class="k" data-ar="طول الموجة λ" data-en="Wavelength λ">طول الموجة λ</div><div class="v" id="rLambda">—</div><div class="u">m</div></div><div class="res"><div class="k" data-ar="سرعة الطور c" data-en="Phase speed c">سرعة الطور c</div><div class="v" id="rC">—</div><div class="u">m/s</div></div><div class="res"><div class="k" data-ar="سرعة المجموعة cg=c/2" data-en="Group speed cg=c/2">سرعة المجموعة cg=c/2</div><div class="v" id="rCg">—</div><div class="u">m/s</div></div><div class="res"><div class="k" data-ar="العدد الموجي k" data-en="Wavenumber k">العدد الموجي k</div><div class="v" id="rK">—</div><div class="u">rad/m</div></div><div class="res"><div class="k" data-ar="التردد الزاوي ω" data-en="Angular frequency ω">التردد الزاوي ω</div><div class="v" id="rOmega">—</div><div class="u">rad/s</div></div><div class="res"><div class="k" data-ar="حدة الموجة H/λ (حد انكسار تقريبي ~1/7)" data-en="Steepness H/λ (approx. breaking ~1/7)">حدة الموجة H/λ (حد انكسار تقريبي ~1/7)</div><div class="v" id="rSteep">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="تردد اللقاء ωe" data-en="Encounter frequency ωe">تردد اللقاء ωe</div><div class="v" id="rOmegaE">—</div><div class="u">rad/s</div></div><div class="res"><div class="k" data-ar="دورة اللقاء Te" data-en="Encounter period Te">دورة اللقاء Te</div><div class="v" id="rTe">—</div><div class="u">s</div></div><div class="res"><div class="k" data-ar="دورة الارتفاع الطبيعية Tn" data-en="Heave natural period Tn">دورة الارتفاع الطبيعية Tn</div><div class="v" id="rTn">—</div><div class="u">s</div></div><div class="res"><div class="k" data-ar="نسبة التردد r=|ωe|/ωn" data-en="Frequency ratio r=|ωe|/ωn">نسبة التردد r=|ωe|/ωn</div><div class="v" id="rRatio">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="تكبير الاستجابة M_SDOF (مبسط موسوم)" data-en="M_SDOF response magnification (labelled simplified)">تكبير الاستجابة M_SDOF (مبسط موسوم)</div><div class="v" id="rMag">—</div><div class="u">—</div></div></div>
+<canvas class="chart" id="chartWave" role="img" aria-label="Simplified response magnification versus wave period chart / رسم تكبير الاستجابة المبسط مقابل دورة الموجة"></canvas>
+<p class="note" data-ar="حدود: علاقات مياه عميقة فقط (عمق أكبر من نحو λ/2) وموجة منتظمة أحادية. تكبير M_SDOF نموذج تعليمي مبسط — ليس RAO حقيقياً ولا يتنبأ بسعات حركة سفينة؛ في الموجة اللاحقة Te=2π/|ωe| وr=|ωe|/ωn، وعند V=c يكون ωe=0 وTe→∞؛ الحقيقي يحتاج نظرية شرائح/لوحات وبيانات بدن واتجاه وسرعة. حد الانكسار 1/7 تقريبي لموجات منتظمة." data-en="Limits: deep-water relations only (depth greater than about λ/2) and a single regular wave. The M_SDOF magnification is a simplified teaching model — not a real RAO and not a ship-motion amplitude prediction; in following seas Te=2π/|ωe| and r=|ωe|/ωn, and at V=c, ωe=0 and Te→∞; real RAOs need strip/panel theory with hull, heading and speed data. The 1/7 breaking limit is approximate for regular waves.">حدود: علاقات مياه عميقة فقط (عمق أكبر من نحو λ/2) وموجة منتظمة أحادية. تكبير SDOF نموذج تعليمي مبسط — ليس RAO حقيقياً ولا يتنبأ بسعات حركة سفينة؛ الحقيقي يحتاج نظرية شرائح/لوحات وبيانات بدن واتجاه وسرعة. حد الانكسار 1/7 تقريبي لموجات منتظمة.</p>
+</section>
+<section class="card" id="maneuver" aria-labelledby="maneuver-title"><h2 id="maneuver-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v10M7 8h10M5 21c1-4 4-6 7-6s6 2 7 6M12 13v3"/></svg></span><span data-ar="٥ — المناورة والرسو" data-en="5 — Maneuvering &amp; berthing">٥ — المناورة والرسو</span></h2>
+<p class="desc" data-ar="قوة دفة من معامل رفع تدخله أنت وعزم انحراف بذراع، وطاقة رسو بعوامل تصحيح تدخلها أنت (موسومة)، ورد فعل مصد تقريبي خطي موسوم." data-en="Rudder force from your lift coefficient and yaw moment with a lever arm, berthing energy with your correction factors (labelled), and a labelled linear fender-reaction estimate.">قوة دفة من معامل رفع تدخله أنت وعزم انحراف بذراع، وطاقة رسو بعوامل تصحيح تدخلها أنت (موسومة)، ورد فعل مصد تقريبي خطي موسوم.</p>
+<div class="eq" data-ar="FR = ½ρ·AR·V²·CL · M = FR·lever · E = ½·m·Vn²·Ce·Cc·Cs (عامل Cm محذوف — انظر الحدود) · Ffender ≈ 2E/δ (تقريب نابض خطي)" data-en="FR = ½ρ·AR·V²·CL · M = FR·lever · E = ½·m·Vn²·Ce·Cc·Cs (Cm omitted — see limits) · Ffender ≈ 2E/δ (linear-spring approx.)">FR = ½ρ·AR·V²·CL · M = FR·lever · E = ½·m·Vn²·Ce·Cc·Cs (عامل Cm محذوف — انظر الحدود) · Ffender ≈ 2E/δ (تقريب نابض خطي)</div>
+<div class="ctl"><div class="field"><label for="mRudderA" data-ar="مساحة الدفة AR" data-en="Rudder area AR">مساحة الدفة AR</label><input id="mRudderA" type="number" value="12" step="any" inputmode="decimal" aria-describedby="mRudderA-unit mWarn"><span class="unit" id="mRudderA-unit">m²</span></div><div class="field"><label for="mCL" data-ar="معامل رفع الدفة CL (مدخل)" data-en="Rudder lift coefficient CL (input)">معامل رفع الدفة CL (مدخل)</label><input id="mCL" type="number" value="1.1" step="any" inputmode="decimal" aria-describedby="mCL-unit mWarn"><span class="unit" id="mCL-unit">—</span></div><div class="field"><label for="mV" data-ar="سرعة الجريان على الدفة V" data-en="Flow speed at rudder V">سرعة الجريان على الدفة V</label><input id="mV" type="number" value="15" step="any" inputmode="decimal" aria-describedby="mV-unit mWarn"><span class="unit" id="mV-unit">kn</span></div><div class="field"><label for="mLever" data-ar="ذراع عزم الانحراف" data-en="Yaw-moment lever arm">ذراع عزم الانحراف</label><input id="mLever" type="number" value="55" step="any" inputmode="decimal" aria-describedby="mLever-unit mWarn"><span class="unit" id="mLever-unit">m</span></div><div class="field"><label for="mRho" data-ar="كثافة الماء ρ" data-en="Water density ρ">كثافة الماء ρ</label><input id="mRho" type="number" value="1025" step="any" inputmode="decimal" aria-describedby="mRho-unit mWarn"><span class="unit" id="mRho-unit">kg/m³</span></div><div class="field"><label for="mMass" data-ar="كتلة السفينة m" data-en="Ship mass m">كتلة السفينة m</label><input id="mMass" type="number" value="14760000" step="any" inputmode="decimal" aria-describedby="mMass-unit mWarn"><span class="unit" id="mMass-unit">kg</span></div><div class="field"><label for="mVn" data-ar="سرعة الاقتراب العمودية Vn" data-en="Normal approach velocity Vn">سرعة الاقتراب العمودية Vn</label><input id="mVn" type="number" value="0.15" step="any" inputmode="decimal" aria-describedby="mVn-unit mWarn"><span class="unit" id="mVn-unit">m/s</span></div><div class="field"><label for="mCe" data-ar="عامل اللامركزية Ce (مدخل موسوم)" data-en="Eccentricity factor Ce (labelled input)">عامل اللامركزية Ce (مدخل موسوم)</label><input id="mCe" type="number" value="0.7" step="any" inputmode="decimal" aria-describedby="mCe-unit mWarn"><span class="unit" id="mCe-unit">—</span></div><div class="field"><label for="mCc" data-ar="عامل التهيئة Cc (مدخل موسوم)" data-en="Configuration factor Cc (labelled input)">عامل التهيئة Cc (مدخل موسوم)</label><input id="mCc" type="number" value="0.9" step="any" inputmode="decimal" aria-describedby="mCc-unit mWarn"><span class="unit" id="mCc-unit">—</span></div><div class="field"><label for="mCs" data-ar="عامل الليونة Cs (مدخل موسوم)" data-en="Softness factor Cs (labelled input)">عامل الليونة Cs (مدخل موسوم)</label><input id="mCs" type="number" value="0.95" step="any" inputmode="decimal" aria-describedby="mCs-unit mWarn"><span class="unit" id="mCs-unit">—</span></div><div class="field"><label for="mDefl" data-ar="انحراف المصد δ" data-en="Fender deflection δ">انحراف المصد δ</label><input id="mDefl" type="number" value="0.5" step="any" inputmode="decimal" aria-describedby="mDefl-unit mWarn"><span class="unit" id="mDefl-unit">m</span></div></div>
+<div class="warn" id="mWarn"></div>
+<div class="results"><div class="res"><div class="k" data-ar="قوة الدفة FR" data-en="Rudder force FR">قوة الدفة FR</div><div class="v" id="rRudderF">—</div><div class="u">kN</div></div><div class="res"><div class="k" data-ar="عزم الانحراف" data-en="Yaw moment">عزم الانحراف</div><div class="v" id="rYawM">—</div><div class="u">MN·m</div></div><div class="res"><div class="k" data-ar="طاقة الرسو E" data-en="Berthing energy E">طاقة الرسو E</div><div class="v" id="rBerthE">—</div><div class="u">kJ</div></div><div class="res"><div class="k" data-ar="رد فعل المصد ≈2E/δ (تقريب خطي موسوم)" data-en="Fender reaction ≈2E/δ (labelled linear approx.)">رد فعل المصد ≈2E/δ (تقريب خطي موسوم)</div><div class="v" id="rFenderF">—</div><div class="u">kN</div></div></div>
+<canvas class="chart" id="chartBerth" role="img" aria-label="Berthing energy versus approach velocity chart / رسم طاقة الرسو مقابل سرعة الاقتراب"></canvas>
+<p class="note" data-ar="حدود: CL ثابت كما أدخلته (يتغير واقعياً مع زاوية الدفة والانهيار وجريان الرفّاص). عوامل Ce/Cc/Cs مدخلاتك الموسومة لا قيم معيارية، وعامل الكتلة الهيدروديناميكية Cm محذوف هنا: الصيغة الكاملة بأسلوب PIANC هي E=½·Cm·m·Vn²·Ce·Cc·Cs (ومعامل رسو غير اعتيادي منفصل لطاقة التصميم)، فحذف Cm قد يقلّل الطاقة. تصميم الرسو الحقيقي يتبع إرشادات مثل PIANC ببيانات موقع وسفينة ومصد. رد الفعل 2E/δ يفترض نابضاً خطياً يمتص كل الطاقة — مصدات حقيقية غير خطية." data-en="Limits: CL is constant as entered (in reality it varies with rudder angle, stall and propeller slipstream). Ce/Cc/Cs are your labelled inputs, not standard values, and the hydrodynamic mass factor Cm is omitted here: the full PIANC-style form is E=½·Cm·m·Vn²·Ce·Cc·Cs (with a separate abnormal-berthing factor for design energy), so omitting Cm can underestimate energy. Real berthing design follows guidance such as PIANC with site, ship and fender data. The 2E/δ reaction assumes a linear spring absorbing all energy — real fenders are nonlinear.">حدود: CL ثابت كما أدخلته (يتغير واقعياً مع زاوية الدفة والانهيار وجريان الرفّاص). عوامل Ce/Cc/Cs مدخلاتك الموسومة لا قيم معيارية؛ تصميم الرسو الحقيقي يتبع إرشادات مثل PIANC ببيانات موقع وسفينة ومصد. رد الفعل 2E/δ يفترض نابضاً خطياً يمتص كل الطاقة — مصدات حقيقية غير خطية.</p>
+</section>
+<section class="card" id="csv" aria-labelledby="csv-title"><h2 id="csv-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7"/></svg></span><span data-ar="٦ — تجارب بحرية CSV: انحدار سرعة–قدرة صارم" data-en="6 — Sea-trial CSV: strict speed–power regression">٦ — تجارب بحرية CSV: انحدار سرعة–قدرة صارم</span></h2>
+<p class="desc" data-ar="الصق أو ارفع speed_kn,power_kw بتحقق صارم (الترويسة غير حساسة لحالة الأحرف، حقول مقتبسة مدعومة، رفض غير الرقمي ودون 10⁻⁶ مع عدّ المرفوض، يلزم ٣ صفوف مقبولة على الأقل، حد للصفوف). انحدار لوغاريتمي P=a·Vᵇ مع R² وRMSE وتنبؤ عند سرعتك. بيانات CSV الخام لا تغادر جهازك أبداً." data-en="Paste or upload speed_kn,power_kw with strict parsing (header case-insensitive, quoted fields supported, non-numeric and below-1e-6 rows rejected and counted, at least 3 accepted rows required, row cap). Log-log regression P=a·Vᵇ with R², RMSE and prediction at your speed. Raw CSV data never leaves your device.">الصق أو ارفع speed_kn,power_kw بتحقق صارم (حقول مقتبسة مدعومة، رفض غير الرقمي والصفر/السالب مع عدّ المرفوض، حد للصفوف). انحدار لوغاريتمي P=a·Vᵇ مع R² وRMSE وتنبؤ عند سرعتك. بيانات CSV الخام لا تغادر جهازك أبداً.</p>
+<div class="eq">ln P = ln a + b·ln V · P = a·Vᵇ · R² (log space) · RMSE (kW, original space)</div>
+<textarea id="csvText" spellcheck="false" aria-describedby="csvWarn" aria-label="Sea-trial CSV / ملف تجارب بحرية CSV" placeholder="speed_kn,power_kw&#10;10,2200&#10;12,3801.6"></textarea>
+<div class="btnRow"><button type="button" id="csvAnalyse" data-ar="حلّل التجارب البحرية" data-en="Analyse sea trials">حلّل التجارب البحرية</button>
+<button type="button" id="csvSample" data-ar="عيّنة اصطناعية موسومة" data-en="Labelled synthetic sample">عيّنة اصطناعية موسومة</button>
+<button type="button" id="csvClear" data-ar="مسح" data-en="Clear">مسح</button>
+<input class="visuallyHidden" type="file" id="csvFile" accept=".csv,text/csv"><label class="btn" for="csvFile" data-ar="ارفع ملف CSV" data-en="Upload CSV file">ارفع ملف CSV</label></div>
+<div class="ctl"><div class="field"><label for="csvPredV" data-ar="سرعة التنبؤ" data-en="Prediction speed">سرعة التنبؤ</label><input id="csvPredV" type="number" value="14" step="any" inputmode="decimal" aria-describedby="csvPredV-unit csvWarn"><span class="unit" id="csvPredV-unit">kn</span></div></div>
+<div class="warn" id="csvWarn"></div>
+<div class="results"><div class="res"><div class="k" data-ar="صفوف مقبولة / مرفوضة" data-en="Accepted / rejected rows">صفوف مقبولة / مرفوضة</div><div class="v" id="rCsvN">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="معامل الانحدار a" data-en="Regression coefficient a">معامل الانحدار a</div><div class="v" id="rCsvA">—</div><div class="u">kW/knᵇ</div></div><div class="res"><div class="k" data-ar="أس الانحدار b" data-en="Regression exponent b">أس الانحدار b</div><div class="v" id="rCsvB">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="معامل التحديد R² (فضاء لوغاريتمي)" data-en="Coefficient of determination R² (log space)">معامل التحديد R² (فضاء لوغاريتمي)</div><div class="v" id="rCsvR2">—</div><div class="u">—</div></div><div class="res"><div class="k" data-ar="جذر متوسط مربع الخطأ RMSE" data-en="Root-mean-square error RMSE">جذر متوسط مربع الخطأ RMSE</div><div class="v" id="rCsvRmse">—</div><div class="u">kW</div></div><div class="res"><div class="k" data-ar="القدرة المتنبأ بها عند سرعة التنبؤ" data-en="Predicted power at prediction speed">القدرة المتنبأ بها عند سرعة التنبؤ</div><div class="v" id="rCsvPred">—</div><div class="u">kW</div></div></div>
+<canvas class="chart" id="chartCsv" role="img" aria-label="Sea-trial points and power-law fit chart / رسم نقاط التجارب البحرية ومنحنى قانون القدرة"></canvas>
+<p class="note" data-ar="حدود: انحدار قانون قدرة وصفي لبياناتك فقط — الاستقراء خارج مدى السرعات المقاسة غير موثوق ويُحذَّر منه. لا تصحيحات تجارب بحرية (رياح/أمواج/غاطس/حرارة) ولا معايير قبول. العيّنة الاصطناعية موسومة وليست قياس سفينة حقيقية." data-en="Limits: a descriptive power-law fit to your data only — extrapolation beyond the measured speed range is unreliable and warned about. No sea-trial corrections (wind/waves/draft/temperature) and no acceptance criteria. The synthetic sample is labelled and is not a real ship measurement.">حدود: انحدار قانون قدرة وصفي لبياناتك فقط — الاستقراء خارج مدى السرعات المقاسة غير موثوق ويُحذَّر منه. لا تصحيحات تجارب بحرية (رياح/أمواج/غاطس/حرارة) ولا معايير قبول. العيّنة الاصطناعية موسومة وليست قياس سفينة حقيقية.</p>
+</section>
+<section class="card" id="refs" aria-labelledby="refs-title"><h2 id="refs-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h13v16H5zM9 8h6M9 12h6M9 16h4"/></svg></span><span data-ar="المعادلات والمراجع وحدود النموذج" data-en="Equations, references &amp; model limits">المعادلات والمراجع وحدود النموذج</span></h2>
+<div class="eq">∇=L·B·T·Cb · GM=KB+I_T/∇−KG · Cf=0.075/(log₁₀Re−2)² · J=Va/(nD) · η₀=J·KT/(2πKQ) · λ=gT²/2π · E=½mVn²CeCcCs · P=a·Vᵇ</div>
+<ul>
+<li data-ar="الهيدروستاتيكا والاستقرار والمقاومة والرفّاص: Lewis (ed.), Principles of Naval Architecture (SNAME)؛ وMolland, Turnock &amp; Hudson, Ship Resistance and Propulsion (Cambridge)." data-en="Hydrostatics, stability, resistance and propulsion: Lewis (ed.), Principles of Naval Architecture (SNAME); Molland, Turnock &amp; Hudson, Ship Resistance and Propulsion (Cambridge).">الهيدروستاتيكا والاستقرار والمقاومة والرفّاص: Lewis (ed.), Principles of Naval Architecture (SNAME)؛ وMolland, Turnock &amp; Hudson, Ship Resistance and Propulsion (Cambridge).</li>
+<li data-ar="خط الاحتكاك Cf=0.075/(log₁₀Re−2)² هو خط ارتباط ITTC-57 القياسي؛ ومعاملات KT/KQ بصيغة المياه المفتوحة القياسية (انظر إجراءات ITTC الموصى بها تعليمياً هنا فقط)." data-en="The friction line Cf=0.075/(log₁₀Re−2)² is the standard ITTC-57 correlation line; KT/KQ use the standard open-water definitions (ITTC recommended procedures referenced educationally only here).">خط الاحتكاك Cf=0.075/(log₁₀Re−2)² هو خط ارتباط ITTC-57 القياسي؛ ومعاملات KT/KQ بصيغة المياه المفتوحة القياسية (انظر إجراءات ITTC الموصى بها تعليمياً هنا فقط).</li>
+<li data-ar="أمواج وحركة السفن: Faltinsen, Sea Loads on Ships and Offshore Structures (Cambridge) — علاقات مياه عميقة وحدة انكسار تقريبية؛ تكبير SDOF هنا نموذج تعليمي مبسط موسوم لا RAO." data-en="Waves and ship motions: Faltinsen, Sea Loads on Ships and Offshore Structures (Cambridge) — deep-water relations and approximate breaking steepness; the SDOF magnification here is a labelled simplified teaching model, not an RAO.">أمواج وحركة السفن: Faltinsen, Sea Loads on Ships and Offshore Structures (Cambridge) — علاقات مياه عميقة وحدة انكسار تقريبية؛ تكبير SDOF هنا نموذج تعليمي مبسط موسوم لا RAO.</li>
+<li data-ar="طاقة الرسو بصيغة ½mVn² مع عوامل تصحيح: مفاهيم إرشادات PIANC لتصميم المصدات تعليمياً فقط — العوامل هنا مدخلاتك الموسومة لا قيم معيارية، ورد فعل المصد تقريب نابض خطي موسوم." data-en="Berthing energy in the ½mVn² form with correction factors: PIANC fender-design guidance concepts educationally only — factors here are your labelled inputs, not standard values, and fender reaction is a labelled linear-spring approximation.">طاقة الرسو بصيغة ½mVn² مع عوامل تصحيح: مفاهيم إرشادات PIANC لتصميم المصدات تعليمياً فقط — العوامل هنا مدخلاتك الموسومة لا قيم معيارية، ورد فعل المصد تقريب نابض خطي موسوم.</li>
+<li data-ar="تعليمي فقط: ليس تصميم سفن ولا تصنيفاً (class) ولا شهادة سلامة ولا بديلاً عن حسابات بدن حقيقي وبيانات أحواض ومعايير معتمدة. لا ادعاء CFD ولا قياسات حقيقية — كل نموذج مبسط/تجريبي موسوم." data-en="Educational only: not ship design, classification or safety certification, and no substitute for real hull calculations, tank data and approved standards. No CFD or real-measurement claims — every simplified/empirical model is labelled.">تعليمي فقط: ليس تصميم سفن ولا تصنيفاً (class) ولا شهادة سلامة ولا بديلاً عن حسابات بدن حقيقي وبيانات أحواض ومعايير معتمدة. لا ادعاء CFD ولا قياسات حقيقية — كل نموذج مبسط/تجريبي موسوم.</li>
+</ul>
+<p class="note"><span data-ar="المراجع الكاملة وحدود النموذج في المستودع:" data-en="Full references and model limits in the repository:">المراجع الكاملة وحدود النموذج في المستودع:</span> <a href="https://github.com/Murtaza-omr/lab-marine-naval/blob/main/docs/REFERENCES.md">docs/REFERENCES.md</a> · <a href="https://github.com/Murtaza-omr/lab-marine-naval/blob/main/docs/MODEL_LIMITS.md">docs/MODEL_LIMITS.md</a></p>
+</section>
+</main>
+<footer>
+<p class="big"><span data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</span> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 30</p>
+<p><span data-ar="تواصل:" data-en="Contact:">تواصل:</span> Instagram <a href="https://instagram.com/hd34">@hd34</a> · <a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة للمختبرات" data-en="Unified labs platform">المنصة الموحدة للمختبرات</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a> · <a href="https://github.com/Murtaza-omr/lab-marine-naval" data-ar="المستودع" data-en="Repository">المستودع</a></p>
+<p data-ar="تعليمي فقط — النماذج المبسطة والتجريبية موسومة وحدودها موثقة." data-en="Educational only — simplified and empirical models are labelled with documented limits.">تعليمي فقط — النماذج المبسطة والتجريبية موسومة وحدودها موثقة.</p>
+</footer>
+</div>
+<button type="button" id="sabBtn" aria-haspopup="dialog" aria-controls="sabPanel" aria-expanded="false" aria-label="Sabouna AI / صابونة AI"><span class="eyes" aria-hidden="true"><span class="eye"><span class="pupil"></span></span><span class="eye"><span class="pupil"></span></span></span></button>
+<div id="sabPanel" role="dialog" aria-modal="false" aria-label="Sabouna AI / صابونة AI">
+<div id="sabHead"><span>صابونة AI · Sabouna AI</span><button type="button" id="sabClose" data-ar="إغلاق" data-en="Close">إغلاق</button></div>
+<div id="sabQuick"></div><p class="note" style="margin:4px 12px" data-ar="أسئلة المختبر تُجاب محلياً؛ الأسئلة العامة تُرسل إلى خدمة صابونة. بيانات CSV الخام لا تُرسل أبداً." data-en="Lab questions are answered locally; general questions are sent to the Sabouna service. Raw CSV data is never sent.">أسئلة المختبر تُجاب محلياً؛ الأسئلة العامة تُرسل إلى خدمة صابونة. بيانات CSV الخام لا تُرسل أبداً.</p>
+<div id="sabMsgs" aria-live="polite"></div>
+<form id="sabForm"><input id="sabInput" type="text" autocomplete="off" maxlength="2000" aria-label="Ask Sabouna / اسأل صابونة" data-ar-ph="اسأل صابونة عن بياناتك الحية أو سؤالاً عاماً…" data-en-ph="Ask Sabouna about your live data or a general question…" placeholder="اسأل صابونة عن بياناتك الحية أو سؤالاً عاماً…"><button type="submit" data-ar="إرسال" data-en="Send">إرسال</button></form>
+</div>
+<script>
+"use strict";
+/* LAB 30 Marine Engineering & Naval Architecture — pure calculations first (Node-testable), DOM wiring guarded below. */
+const G=9.81, KN=1852/3600; /* 1 kn = 1852 m/h exactly */
+const finite=o=>Object.values(o).every(v=>v===null||typeof v!=="number"||Number.isFinite(v));
+function hydroCalc(v){
+ const vol=v.L*v.B*v.T*v.Cb, dispT=v.rho*vol/1000, awp=v.L*v.B*v.Cwp;
+ const tpc=v.rho*awp/100000; /* rho[kg/m3]*Awp[m2] per cm = rho*Awp*0.01 kg = /100 t -> rho*Awp/100000? check: 1025*2112=2164800; /100000=21.648 correct */
+ const fwa=dispT/(4*tpc); /* mm, standard FWA = Δ/(4·TPC) with Δ in t, TPC t/cm */
+ const iT=v.k*v.L*Math.pow(v.B,3)/12, bm=iT/vol, gm=v.KB+bm-v.KG;
+ const gz=gm*Math.sin(v.heel*Math.PI/180);
+ const moment=dispT*1000*G*gz/1e6; /* MN·m */
+ return{inputs:v,volume_m3:vol,displacement_t:dispT,waterplaneArea_m2:awp,tpc_tPerCm:tpc,fwa_mm:fwa,
+  waterplaneInertia_m4:iT,bm_m:bm,gm_m:gm,stable:gm>0,gz_m:gz,rightingMoment_MNm:moment};
+}
+function resistanceCalc(v){
+ const V=v.Vkn*KN, Re=V*v.Lwl/v.nu;
+ const denom=Math.log10(Re)-2, cf=denom>0?0.075/(denom*denom):null;
+ if(cf===null)return{inputs:v,valid:false,reason:"reynolds-too-low-for-ittc57",speed_ms:V,reynolds:Re};
+ const rf=0.5*v.rho*v.S*V*V*cf, rres=0.5*v.rho*v.S*V*V*v.Cr;
+ const rt=(v.form*rf+rres)*(1+v.allowPct/100);
+ const pe=rt*V, ps=pe/v.etaD, fn=V/Math.sqrt(G*v.Lwl);
+ const hullKn=1.34*Math.sqrt(v.Lwl/0.3048);
+ return{inputs:v,valid:true,lowReynolds:Re<1e6,speed_ms:V,reynolds:Re,cf:cf,friction_kN:rf/1000,residuary_kN:rres/1000,
+  totalResistance_kN:rt/1000,effectivePower_MW:pe/1e6,shaftPower_MW:ps/1e6,froude:fn,empiricalHullSpeed_kn:hullKn};
+}
+function propellerCalc(v){
+ const V=v.Vkn*KN, Va=V*(1-v.w), n=v.rpm/60;
+ const J=Va/(n*v.D), pitchSpeed=n*v.P;
+ const slipA=(pitchSpeed-V)/pitchSpeed, slipR=(pitchSpeed-Va)/pitchSpeed;
+ const T=v.KT*v.rho*n*n*Math.pow(v.D,4), Q=v.KQ*v.rho*n*n*Math.pow(v.D,5);
+ const PD=2*Math.PI*n*Q;
+ const eta0=v.KQ>0?J*v.KT/(2*Math.PI*v.KQ):null;
+ const sigmaNum=v.patm+v.rho*G*v.h-v.pv;
+ const sigma=Va>0?sigmaNum/(0.5*v.rho*Va*Va):null;
+ return{inputs:v,speed_ms:V,advanceSpeed_ms:Va,advanceRatio_J:J,pitchRatio_PD:v.P/v.D,
+  apparentSlip:slipA,realSlip:slipR,thrust_kN:T/1000,torque_kNm:Q/1000,absorbedPower_MW:PD/1e6,
+  openWaterEfficiency:eta0,cavitationNumber_sigmaVa:sigma,cavitationNumerator_Pa:sigmaNum};
+}
+function wavesCalc(v){
+ const lambda=G*v.T*v.T/(2*Math.PI), c=lambda/v.T, cg=c/2, k=2*Math.PI/lambda, om=2*Math.PI/v.T;
+ const V=v.Vkn*KN;
+ let omE=v.heading==="head"?om+k*V:v.heading==="following"?om-k*V:om;
+ if(Math.abs(omE)<1e-12)omE=0; /* exact V=c following seas */
+ const tn=2*Math.PI*Math.sqrt(v.mass*(1+v.added)/(v.rho*G*v.Awp));
+ const omN=2*Math.PI/tn, r=Math.abs(omE)/omN;
+ const magDenom=Math.sqrt(Math.pow(1-r*r,2)+Math.pow(2*v.zeta*r,2));
+ const mag=(magDenom>0&&!(v.zeta===0&&Math.abs(r-1)<1e-9))?1/magDenom:null; /* zeta=0 at exact resonance: null, other results stay */
+ return{inputs:v,wavelength_m:lambda,phaseSpeed_ms:c,groupSpeed_ms:cg,wavenumber_radPerM:k,
+  omega_radPerS:om,steepness:v.H/lambda,encounterOmega_radPerS:omE,
+  encounterPeriod_s:omE!==0?2*Math.PI/Math.abs(omE):null,heaveNaturalPeriod_s:tn,frequencyRatio:r,responseMagnification:mag};
+}
+function maneuverCalc(v){
+ const V=v.Vkn*KN, fr=0.5*v.rho*v.rudderA*V*V*v.CL;
+ const E=0.5*v.mass*v.Vn*v.Vn*v.Ce*v.Cc*v.Cs;
+ return{inputs:v,flowSpeed_ms:V,rudderForce_kN:fr/1000,yawMoment_MNm:fr*v.lever/1e6,
+  berthingEnergy_kJ:E/1000,fenderReaction_kN:2*E/v.defl/1000};
+}
+/* ---- strict sea-trial CSV ---- */
+const CSV_MAX_ROWS=20000, CSV_MAX_BYTES=5*1024*1024;
+function parseCsvLine(line){
+ const out=[];let cur="",q=false;
+ for(let i=0;i<line.length;i++){const ch=line[i];
+  if(cur.length>1000)return null; /* per-field cap: reject fast */
+  if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+  else if(ch==='"'){if(cur.trim()!=="")return null;q=true;}
+  else if(ch===","){out.push(cur);cur="";}
+  else cur+=ch;}
+ if(q)return null;out.push(cur);return out;
+}
+const NUM_RE=/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+function parseSeaTrialCsv(text){
+ if(typeof text!=="string"||new TextEncoder().encode(text).length>CSV_MAX_BYTES)return{ok:false,error:"too-large"};
+ const lines=text.replace(/^\uFEFF/,"").split(/\r\n|\r|\n/);
+ while(lines.length&&lines[lines.length-1].trim()==="")lines.pop();
+ if(!lines.length)return{ok:false,error:"empty"};
+ const head=parseCsvLine(lines[0]);
+ if(!head||head.length!==2||head[0].trim().toLowerCase()!=="speed_kn"||head[1].trim().toLowerCase()!=="power_kw")
+  return{ok:false,error:"header"};
+ const data=lines.slice(1).filter(l=>l.trim()!=="");
+ if(data.length>CSV_MAX_ROWS)return{ok:false,error:"too-many-rows",rows:data.length};
+ const rows=[];let rejected=0;
+ for(const line of data){
+  const f=parseCsvLine(line);
+  if(!f||f.length!==2){rejected++;continue;}
+  const a=f[0].trim(),b=f[1].trim();
+  if(!NUM_RE.test(a)||!NUM_RE.test(b)){rejected++;continue;}
+  const s=Number(a),p=Number(b);
+  if(!Number.isFinite(s)||!Number.isFinite(p)||s<1e-6||p<1e-6||s>60||p>1e6){rejected++;continue;}
+  rows.push([s,p]);
+ }
+ if(rows.length<3)return{ok:false,error:"too-few",accepted:rows.length,rejected};
+ if(new Set(rows.map(r=>r[0])).size<2)return{ok:false,error:"one-speed",accepted:rows.length,rejected};
+ return{ok:true,rows,rejected};
+}
+function powerLawFit(rows){
+ const xs=rows.map(r=>Math.log(r[0])),ys=rows.map(r=>Math.log(r[1])),n=rows.length;
+ const mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;
+ let sxx=0,sxy=0,syy=0;
+ for(let i=0;i<n;i++){sxx+=(xs[i]-mx)**2;sxy+=(xs[i]-mx)*(ys[i]-my);syy+=(ys[i]-my)**2;}
+ if(sxx<=0)return null;
+ const b=sxy/sxx,lnA=my-b*mx,a=Math.exp(lnA);
+ let ssRes=0,se=0;
+ for(let i=0;i<n;i++){const yh=lnA+b*xs[i];ssRes+=(ys[i]-yh)**2;
+  const pred=a*Math.pow(rows[i][0],b);se+=(rows[i][1]-pred)**2;}
+ const r2=syy>0?1-ssRes/syy:(ssRes===0?1:0);
+ const fit={a,b,r2,rmse_kW:Math.sqrt(se/n),n,
+  speedMin_kn:Math.min(...rows.map(r=>r[0])),speedMax_kn:Math.max(...rows.map(r=>r[0]))};
+ return[a,b,r2,fit.rmse_kW].every(Number.isFinite)?fit:null;
+}
+if(typeof module!=="undefined"&&module.exports)
+ module.exports={G,KN,hydroCalc,resistanceCalc,propellerCalc,wavesCalc,maneuverCalc,parseCsvLine,parseSeaTrialCsv,powerLawFit};
+/* ================= DOM application ================= */
+if(typeof document!=="undefined"){
+const $=id=>document.getElementById(id);
+let lang="ar";
+const t=(ar,en)=>lang==="ar"?ar:en;
+const fmt=(x,d=2)=>{if(x===null||x===undefined||!Number.isFinite(x))return"—";
+ if(x!==0&&(Math.abs(x)>=1e7||Math.abs(x)<1e-4))return x.toExponential(3);
+ return Number(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});};
+const state={hydro:null,resistance:null,propeller:null,waves:null,maneuver:null,csv:null,csvRows:null,csvError:false,synthetic:false,valid:false,csvWarn:null,csvFitCache:null,csvPredValid:true,csvLargeFile:false};
+function logEv(ar,en){const ul=$("eventLog");if(!ul)return;const li=document.createElement("li");
+ const time=document.createElement("time");time.textContent=new Date().toLocaleTimeString(lang==="ar"?"ar-IQ":"en-GB",{hour12:false});
+ li.appendChild(time);li.appendChild(document.createTextNode(" — "+t(ar,en)));ul.prepend(li);
+ while(ul.children.length>30)ul.lastChild.remove();}
+function readNum(id,min,max,opts={}){const el=$(id),raw=el.value.trim();
+ if(raw===""||!NUM_RE.test(raw))return{value:null,ok:false,id};
+ const v=Number(raw);if(!Number.isFinite(v))return{value:null,ok:false,id};
+ if(opts.minEx?v<=min:v<min)return{value:null,ok:false,id};
+ if(opts.maxEx?v>=max:v>max)return{value:null,ok:false,id};
+ return{value:v,ok:true};}
+function collect(specs){const vals={},bad=[];
+ for(const[id,min,max,opts]of specs){const r=readNum(id,min,max,opts||{});vals[id]=r.value;
+  const el=$(id);if(el)el.setAttribute("aria-invalid",String(!r.ok));if(!r.ok)bad.push(id);}
+ return{vals,bad};}
+function setWarn(id,msgs,isError){const el=$(id),txt=msgs.filter(Boolean).join(" ");
+ if(el.textContent!==txt)el.textContent=txt;
+ if(isError&&txt)el.setAttribute("role","alert");else el.removeAttribute("role");}
+function setCsvWarn(ar,en,isError){state.csvWarn={ar,en,isError:!!isError};setWarn("csvWarn",[t(ar,en)],isError);}
+function invalidMsg(bad){const names=bad.map(id=>{const lab=document.querySelector('label[for="'+id+'"]');
+  return lab?lab.textContent.trim():id;}).join(lang==="ar"?"، ":", ");
+ return t("مدخلات غير صالحة أو خارج النطاق: "+names+" — النتائج المتأثرة مخفية حتى تُصحَّح.",
+          "Invalid or out-of-range inputs: "+names+" — affected results are hidden until corrected.");}
+function setRes(map){for(const[id,val]of Object.entries(map))$(id).textContent=val;}
+function clearRes(ids){setRes(Object.fromEntries(ids.map(id=>[id,"—"])));}
+function kpi(id,val){const el=$(id);if(el.textContent!==val){el.textContent=val;
+ const card=el.closest(".kpi");if(card){card.classList.remove("changed");void card.offsetWidth;
+  card.classList.add("changed");setTimeout(()=>card.classList.remove("changed"),700);}}}
+/* ---------- chart helper: DPR<=1.5, scatter, breaks, caps, 320px-safe ---------- */
+function fmtAxis(x){
+ if(!Number.isFinite(x))return"—";
+ const a=Math.abs(x);
+ if(a>=1e6)return parseFloat((x/1e6).toFixed(2))+"M";
+ if(a>=10000)return parseFloat((x/1e3).toFixed(1))+"k";
+ if(a!==0&&a<0.001)return x.toExponential(1);
+ return fmt(x,a<1?3:a<10?2:a<100?1:0);}
+function drawChart(cv,series,xLabel,yLabel,y2Label,opts){
+ opts=opts||{};
+ if(!cv)return;
+ const dpr=Math.min(window.devicePixelRatio||1,1.5),W=cv.clientWidth||300,H=cv.clientHeight||230;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+ const ctx=cv.getContext("2d");if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ series=series.map(sr=>{let pts=sr.pts.filter(pt=>Number.isFinite(pt[0])&&(pt[1]===null||Number.isFinite(pt[1])));
+  if(pts.length>900){const st=Math.ceil(pts.length/900);pts=pts.filter((_,i)=>i%st===0||i===pts.length-1);}
+  return{...sr,pts};}).filter(sr=>sr.pts.some(pt=>pt[1]!==null));
+ ctx.fillStyle="rgba(5,10,24,.55)";ctx.fillRect(0,0,W,H);
+ const finitePts=series.flatMap(sr=>sr.pts.filter(pt=>pt[1]!==null));
+ const all=series.flatMap(sr=>sr.marker&&Number.isFinite(sr.marker[1])?[...sr.pts.filter(pt=>pt[1]!==null),sr.marker]:sr.pts.filter(pt=>pt[1]!==null));
+ if(!all.length){ctx.fillStyle="#a9bedd";ctx.font="14px system-ui";ctx.textAlign="center";
+  ctx.fillText(opts.emptyMsg||t("لا بيانات للرسم — صحّح المدخلات","No data to plot — fix the inputs"),W/2,H/2);return;}
+ let x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0]));if(x1===x0)x1=x0+1;
+ function yRange(axis){const pts=series.filter(sr=>(sr.axis||1)===axis)
+   .flatMap(sr=>[...sr.pts.filter(pt=>pt[1]!==null),...(sr.marker&&Number.isFinite(sr.marker[1])?[sr.marker]:[])]);
+  if(!pts.length)return[0,1];
+  let a=Math.min(...pts.map(p=>p[1])),b=Math.max(...pts.map(p=>p[1]));
+  if(opts.yCap&&axis===1)b=Math.min(b,opts.yCap);
+  if(opts.y2Cap&&axis===2)b=Math.min(b,opts.y2Cap);
+  if(a>0)a=Math.min(0,a);if(b<0)b=0;if(b===a)b=a+1;const m=(b-a)*0.08;
+  return[a-m,opts.yCap&&axis===1?opts.yCap:b+m];}
+ const yr1=yRange(1),yr2=yRange(2);
+ ctx.font="11px system-ui";
+ const yLabW=Math.max(...[0,1,2,3,4].map(i=>ctx.measureText(fmtAxis(yr1[0]+(yr1[1]-yr1[0])*i/4)).width));
+ const y2LabW=y2Label?Math.max(...[0,1,2,3,4].map(i=>ctx.measureText(fmtAxis(yr2[0]+(yr2[1]-yr2[0])*i/4)).width)):0;
+ const padL=Math.min(Math.max(34,yLabW+10),W*0.3),padR=y2Label?Math.min(Math.max(34,y2LabW+10),W*0.3):12;
+ const padT=30,padB=36,iw=Math.max(40,W-padL-padR),ih=H-padT-padB;
+ const X=x=>padL+(x-x0)/(x1-x0)*iw;
+ const Y=(y,axis)=>{const r=axis===2?yr2:yr1;const yy=Math.max(r[0],Math.min(r[1],y));
+  return padT+ih-(yy-r[0])/(r[1]-r[0])*ih;};
+ if(opts.shadeX){const[a,b]=opts.shadeX;ctx.fillStyle="rgba(52,211,153,.13)";
+  const sx0=X(Math.max(a,x0)),sx1=X(Math.min(b,x1));ctx.fillRect(sx0,padT,Math.max(0,sx1-sx0),ih);
+  ctx.strokeStyle="rgba(52,211,153,.55)";ctx.setLineDash([4,4]);
+  [a,b].forEach(v=>{if(v>x0&&v<x1){ctx.beginPath();ctx.moveTo(X(v),padT);ctx.lineTo(X(v),padT+ih);ctx.stroke();}});
+  ctx.setLineDash([]);}
+ ctx.strokeStyle="rgba(125,211,252,.18)";ctx.fillStyle="#a9bedd";ctx.font="11px system-ui";ctx.lineWidth=1;
+ const xStep=(x1-x0)/4;let xDec=xStep>=10?0:xStep>=1?1:xStep>=0.1?2:xStep>=0.01?3:4;
+ while(xDec<6){const labs=[0,1,2,3,4].map(i=>(x0+xStep*i).toFixed(xDec));
+  if(new Set(labs).size===5)break;xDec++;}
+ for(let i=0;i<=4;i++){const yv=yr1[0]+(yr1[1]-yr1[0])*i/4,yy=Y(yv,1);
+  ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(padL+iw,yy);ctx.stroke();
+  ctx.textAlign="right";ctx.fillText(fmtAxis(yv),padL-5,yy+4);
+  if(y2Label){const yv2=yr2[0]+(yr2[1]-yr2[0])*i/4;ctx.textAlign="left";
+   ctx.fillText(fmtAxis(yv2),padL+iw+5,yy+4);}
+  const xv=x0+xStep*i;ctx.textAlign=i===0?"left":i===4?"right":"center";
+  ctx.fillText(xv.toFixed(xDec),X(xv),H-20);}
+ if(yr1[0]<0&&yr1[1]>0){ctx.strokeStyle="rgba(251,191,36,.55)";ctx.beginPath();
+  ctx.moveTo(padL,Y(0,1));ctx.lineTo(padL+iw,Y(0,1));ctx.stroke();}
+ (opts.refLines||[]).forEach(rl=>{const yy=Y(rl.y,rl.axis||1);
+  ctx.strokeStyle=rl.color||"rgba(251,191,36,.8)";ctx.setLineDash([5,4]);ctx.beginPath();
+  ctx.moveTo(padL,yy);ctx.lineTo(padL+iw,yy);ctx.stroke();ctx.setLineDash([]);
+  if(rl.label){ctx.fillStyle=rl.color||"#fbbf24";ctx.font="bold 10px system-ui";
+   ctx.textAlign="right";ctx.fillText(rl.label,padL+iw-3,yy-3);}});
+ function fitText(text,maxW,size){let fs=size;ctx.font="bold "+fs+"px system-ui";
+  while(fs>8&&ctx.measureText(text).width>maxW){fs--;ctx.font="bold "+fs+"px system-ui";}
+  let out=text;
+  while(out.length>4&&ctx.measureText(out).width>maxW)out=out.slice(0,-2);
+  return out===text?out:out+"…";}
+ ctx.fillStyle="#d9f6ff";ctx.textAlign="center";
+ ctx.fillText(fitText(xLabel,iw,12),padL+iw/2,H-4);
+ ctx.textAlign="left";ctx.fillText(fitText(yLabel,iw*0.62,12),padL,14);
+ if(y2Label){ctx.textAlign="right";ctx.fillText(fitText(y2Label,iw*0.38,12),padL+iw,14);}
+ const colors=["#34d399","#7dd3fc","#c084fc","#fbbf24"];
+ let legendRow=0;
+ series.forEach((sr,si)=>{const col=sr.color||colors[si%4];
+  if(sr.scatter){ctx.fillStyle=col;sr.pts.forEach(p=>{if(p[1]===null)return;ctx.beginPath();
+   ctx.arc(X(p[0]),Y(p[1],sr.axis||1),3.4,0,7);ctx.fill();});}
+  else{ctx.strokeStyle=col;ctx.lineWidth=2.4;ctx.beginPath();let pen=false;
+   sr.pts.forEach(p=>{if(p[1]===null){pen=false;return;}
+    const xx=X(p[0]),yy=Y(p[1],sr.axis||1);
+    if(pen)ctx.lineTo(xx,yy);else ctx.moveTo(xx,yy);pen=true;});ctx.stroke();}
+  if(sr.marker&&Number.isFinite(sr.marker[1])){const p=sr.marker;ctx.fillStyle="#fbbf24";ctx.beginPath();
+   ctx.arc(X(p[0]),Y(p[1],sr.axis||1),5,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.4;ctx.stroke();}
+  const label=fitText((sr.scatter?"● ":"— ")+sr.label,iw-16,11);
+  const lw=ctx.measureText(label).width;
+  ctx.fillStyle="rgba(5,10,24,.72)";ctx.fillRect(padL+4,20+legendRow*15,Math.min(lw+10,iw-6),15);
+  ctx.fillStyle=col;ctx.textAlign="left";ctx.fillText(label,padL+8,32+legendRow*15);legendRow++;});
+ if(series.some(sr=>sr.marker&&Number.isFinite(sr.marker[1]))){
+  const label=fitText("● "+t("النقطة الحالية","current point"),iw-16,11);
+  const lw=ctx.measureText(label).width;
+  ctx.fillStyle="rgba(5,10,24,.72)";ctx.fillRect(padL+4,20+legendRow*15,Math.min(lw+10,iw-6),15);
+  ctx.fillStyle="#fbbf24";ctx.textAlign="left";ctx.fillText(label,padL+8,32+legendRow*15);legendRow++;}
+ if(opts.note){const label=fitText(opts.note,iw-16,10);
+  const lw=ctx.measureText(label).width;
+  ctx.fillStyle="rgba(5,10,24,.78)";ctx.fillRect(padL+4,20+legendRow*15,Math.min(lw+10,iw-6),15);
+  ctx.fillStyle="#fde68a";ctx.textAlign="left";ctx.fillText(label,padL+8,32+legendRow*15);}
+}
+/* ---------- Section 1 hydrostatics ---------- */
+const HYDRO_IDS=["rVol","rDisp","rAwp","rTPC","rFWA","rIT","rBM","rGM","rVerdict","rGZ","rMoment"];
+function computeHydro(){
+ const{vals:v,bad}=collect([["hL",0.1,1000],["hB",0.1,200],["hT",0.01,60],["hCb",0,1,{minEx:true}],
+  ["hCwp",0,1,{minEx:true}],["hRho",500,2000],["hKB",0,100],["hKG",0,100],["hK",0,1],["hHeel",-60,60]]);
+ if(bad.length){state.hydro=null;clearRes(HYDRO_IDS);setWarn("hWarn",[invalidMsg(bad)],true);
+  drawChart($("chartHeel"),[],"deg","m");return;}
+ const r=hydroCalc({L:v.hL,B:v.hB,T:v.hT,Cb:v.hCb,Cwp:v.hCwp,rho:v.hRho,KB:v.hKB,KG:v.hKG,k:v.hK,heel:v.hHeel});
+ if(!finite(r)){state.hydro=null;clearRes(HYDRO_IDS);
+  setWarn("hWarn",[t("نتائج غير منتهية — قلّل المدخلات.","Non-finite results — reduce the inputs.")],true);
+  drawChart($("chartHeel"),[],"deg","m");return;}
+ state.hydro=r;
+ setRes({rVol:fmt(r.volume_m3,1),rDisp:fmt(r.displacement_t,1),rAwp:fmt(r.waterplaneArea_m2,1),
+  rTPC:fmt(r.tpc_tPerCm,3),rFWA:fmt(r.fwa_mm,1),rIT:fmt(r.waterplaneInertia_m4,0),rBM:fmt(r.bm_m,3),
+  rGM:fmt(r.gm_m,3),rVerdict:r.stable?t("مستقر ابتدائياً (GM>0)","Initially stable (GM>0)"):t("غير مستقر ابتدائياً (GM≤0)","Initially unstable (GM≤0)"),
+  rGZ:fmt(r.gz_m,3),rMoment:fmt(r.rightingMoment_MNm,2)});
+ const warns=[];
+ if(!r.stable)warns.push(t("تحذير: GM ≤ 0 — السفينة غير مستقرة ابتدائياً عند الوضع القائم في هذا النموذج؛ GZ وعزم الاستقامة سالبان الإشارة.",
+  "Warning: GM ≤ 0 — initially unstable upright in this model; GZ and righting moment carry the negative sign."));
+ if(Math.abs(v.hHeel)>10)warns.push(t("تنبيه: زاوية الميل فوق نحو ١٠° — تقريب GZ≈GM·sinθ للزوايا الصغيرة يفقد دقته؛ لا تستخدمه كمنحنى GZ حقيقي.",
+  "Note: heel above about 10° — the small-angle GZ≈GM·sinθ approximation loses accuracy; do not use it as a real GZ curve."));
+ if(v.hK===0)warns.push(t("تنبيه: k=0 يعني I_T=0 وBM=0 في هذا التقريب الموسوم.",
+  "Note: k=0 gives I_T=0 and BM=0 in this labelled approximation."));
+ const pts=[];for(let a=-15;a<=15;a+=0.5)pts.push([a,r.gm_m*Math.sin(a*Math.PI/180)]);
+ const heelClamped=Math.max(-15,Math.min(15,v.hHeel));
+ if(Math.abs(v.hHeel)>15)warns.push(t("تنبيه: نقطة الميل خارج نطاق الرسم ±١٥° — ثُبّتت النقطة عند الحافة؛ تقريب الزاوية الصغيرة غير صالح هناك.",
+  "Note: heel point is beyond the ±15° chart range — marker clamped to the edge; the small-angle approximation is not valid there."));
+ setWarn("hWarn",warns);
+ drawChart($("chartHeel"),[{label:t("GZ تقريب زاوية صغيرة (موسوم)","GZ small-angle approx. (labelled)"),pts,
+   marker:[heelClamped,r.gm_m*Math.sin(heelClamped*Math.PI/180)],color:"#34d399"}],
+  t("زاوية الميل deg","Heel angle deg"),"GZ m",undefined,
+  {shadeX:[-10,10],note:t("مظلل: صلاحية تقريبية ±١٠° · الرسم ±١٥°","Shaded: approx. validity ±10° · chart ±15°")});
+}
+/* ---------- Section 2 resistance ---------- */
+const RES_IDS=["rVms","rRe","rCf","rRf","rRres","rRt","rPE","rPS","rFn","rHull"];
+function computeResistance(){
+ const{vals:v,bad}=collect([["rV",0,60,{minEx:true}],["rLwl",1,1000],["rS",1,1e6],["rNu",1e-8,1e-3],
+  ["rForm",1,3],["rCr",0,0.1],["rAllow",0,200],["rEtaD",0.01,1],["rRho",500,2000]]);
+ if(bad.length){state.resistance=null;clearRes(RES_IDS);setWarn("rWarn",[invalidMsg(bad)],true);
+  drawChart($("chartPower"),[],"kn","kN");return;}
+ const inp={Vkn:v.rV,Lwl:v.rLwl,S:v.rS,nu:v.rNu,form:v.rForm,Cr:v.rCr,allowPct:v.rAllow,etaD:v.rEtaD,rho:v.rRho};
+ const r=resistanceCalc(inp);
+ if(!r.valid){state.resistance=null;clearRes(RES_IDS);
+  setWarn("rWarn",[t("عدد رينولدز منخفض جداً لخط ITTC-57 (log₁₀Re ≤ 2) — النتائج مخفية بدل قيمة وهمية.",
+   "Reynolds number too low for the ITTC-57 line (log₁₀Re ≤ 2) — results hidden instead of a fake value.")],true);
+  drawChart($("chartPower"),[],"kn","kN");return;}
+ if(!finite(r)){state.resistance=null;clearRes(RES_IDS);
+  setWarn("rWarn",[t("نتائج غير منتهية — قلّل المدخلات (ليست مشكلة رينولدز).",
+   "Non-finite results — reduce the inputs (not a Reynolds-number issue).")],true);
+  drawChart($("chartPower"),[],"kn","kN");return;}
+ state.resistance=r;
+ setRes({rVms:fmt(r.speed_ms,3),rRe:fmt(r.reynolds,3),rCf:fmt(r.cf,6),rRf:fmt(r.friction_kN,1),
+  rRres:fmt(r.residuary_kN,1),rRt:fmt(r.totalResistance_kN,1),rPE:fmt(r.effectivePower_MW,3),
+  rPS:fmt(r.shaftPower_MW,3),rFn:fmt(r.froude,4),rHull:fmt(r.empiricalHullSpeed_kn,2)});
+ const warns=[t("سرعة البدن قاعدة تجريبية موسومة (1.34√Lwl بالقدم) لا حد فيزيائي.",
+  "Hull speed is a labelled empirical rule (1.34√Lwl in feet), not a physical limit.")];
+ if(r.lowReynolds)warns.unshift(t("تحذير: Re < 10⁶ — خارج نظام الاضطراب الذي يفترضه خط ITTC-57؛ النتائج معروضة لكنها مُعلَّمة غير صالحة (lowReynolds في التصدير وvalid=false).",
+  "Warning: Re < 1e6 — below the turbulent regime the ITTC-57 line assumes; results are shown but flagged invalid (lowReynolds in export, valid=false)."));
+ if(v.rV>r.empiricalHullSpeed_kn)warns.push(t("تنبيه: سرعتك فوق سرعة البدن التجريبية — المقاومة المتبقية الحقيقية ترتفع عادة بشدة هناك؛ Cr الثابت هنا لا يلتقط ذلك.",
+  "Note: your speed exceeds the empirical hull speed — real residuary resistance usually rises steeply there; constant Cr here does not capture that."));
+ if(r.froude>0.4)warns.push(t("تنبيه: Fn فوق 0.4 — نطاق سرعة عالٍ لأبدان الإزاحة؛ النموذج تعليمي بمعاملاتك.",
+  "Note: Fn above 0.4 — high-speed regime for displacement hulls; this model is educational with your coefficients."));
+ setWarn("rWarn",warns);
+ const vmax=Math.max(v.rV*1.4,5),pRt=[],pPs=[];
+ for(let i=1;i<=60;i++){const kn=vmax*i/60,rr=resistanceCalc({...inp,Vkn:kn});
+  if(rr.valid){pRt.push([kn,rr.totalResistance_kN]);pPs.push([kn,rr.shaftPower_MW]);}}
+ drawChart($("chartPower"),[
+  {label:t("المقاومة الكلية kN","Total resistance kN"),pts:pRt,marker:[v.rV,r.totalResistance_kN],color:"#34d399"},
+  {label:t("قدرة العمود MW","Shaft power MW"),pts:pPs,axis:2,marker:[v.rV,r.shaftPower_MW],color:"#c084fc"}],
+  t("السرعة kn","Speed kn"),"kN","MW");
+}
+/* ---------- Section 3 propeller ---------- */
+const PROP_IDS=["rVa","rJ","rPD","rSlipA","rSlipR","rThrust","rTorque","rPDpow","rEta0","rSigma"];
+function computePropeller(){
+ const{vals:v,bad}=collect([["pV",0,60,{minEx:true}],["pD",0.05,30],["pPitch",0.01,30],["pRpm",0,1000,{minEx:true}],
+  ["pWake",0,1,{maxEx:true}],["pKT",0,2],["pKQ",0,1],["pH",0,60],["pPatm",1000,200000],["pPv",0,50000],["pRho",500,2000]]);
+ if(bad.length){state.propeller=null;clearRes(PROP_IDS);setWarn("pWarn",[invalidMsg(bad)],true);
+  drawChart($("chartProp"),[],"rpm","kN");return;}
+ const inp={Vkn:v.pV,D:v.pD,P:v.pPitch,rpm:v.pRpm,w:v.pWake,KT:v.pKT,KQ:v.pKQ,h:v.pH,patm:v.pPatm,pv:v.pPv,rho:v.pRho};
+ const r=propellerCalc(inp);
+ if(!finite(r)){state.propeller=null;clearRes(PROP_IDS);
+  setWarn("pWarn",[t("نتائج غير منتهية — قلّل المدخلات.","Non-finite results — reduce the inputs.")],true);
+  drawChart($("chartProp"),[],"rpm","kN");return;}
+ state.propeller=r;
+ setRes({rVa:fmt(r.advanceSpeed_ms,3),rJ:fmt(r.advanceRatio_J,4),rPD:fmt(r.pitchRatio_PD,3),
+  rSlipA:fmt(r.apparentSlip*100,2),rSlipR:fmt(r.realSlip*100,2),rThrust:fmt(r.thrust_kN,1),
+  rTorque:fmt(r.torque_kNm,1),rPDpow:fmt(r.absorbedPower_MW,3),
+  rEta0:r.openWaterEfficiency===null?"—":fmt(r.openWaterEfficiency,4),
+  rSigma:r.cavitationNumber_sigmaVa===null?"—":fmt(r.cavitationNumber_sigmaVa,3)});
+ const warns=[t("عدد التكهف σ_Va فحص أولي موسوم فقط (أعمى عن تحميل الشفرات وسرعة الطرف) — لا يثبت غياب التكهف.",
+  "Cavitation number σ_Va is labelled screening only (blind to blade loading and tip speed) — it does not prove cavitation-free operation.")];
+ if(r.openWaterEfficiency!==null&&r.openWaterEfficiency>1)
+  warns.push(t("تحذير: η₀ > 1 — معاملات KT/KQ المدخلة غير متسقة فيزيائياً عند هذا J.",
+   "Warning: η₀ > 1 — the entered KT/KQ coefficients are physically inconsistent at this J."));
+ if(v.pKQ===0)warns.push(t("تنبيه: KQ=0 يعني عزماً وقدرة ممتصة صفراً وη₀ غير معرّفة (مخفية).",
+  "Note: KQ=0 gives zero torque/absorbed power and undefined η₀ (hidden)."));
+ if(r.apparentSlip<0)warns.push(t("تنبيه: انزلاق ظاهري سالب — سرعة الخطوة nP أقل من سرعة السفينة؛ راجع الخطوة/الدوران/السرعة.",
+  "Note: negative apparent slip — pitch speed nP is below ship speed; check pitch/rpm/speed."));
+ if(r.cavitationNumerator_Pa<=0)
+  warns.push(t("تحذير: بسط σ_Va غير موجب (pv ≥ patm+ρgh) — ضغط البخار يتجاوز الضغط المحيط+الهيدروستاتيكي؛ فحص التكهف غير صالح في هذه الحالة.",
+   "Warning: σ_Va numerator is non-positive (pv ≥ patm+ρgh) — vapour pressure exceeds ambient plus hydrostatic pressure; cavitation screening is invalid here."));
+ else if(r.cavitationNumber_sigmaVa!==null&&r.cavitationNumber_sigmaVa<1)
+  warns.push(t("تنبيه فحص: σ_Va < 1 — خطر تكهف محتمل يستحق دراسة حقيقية، لا حكم نهائي هنا.",
+   "Screening note: σ_Va < 1 — possible cavitation risk deserving real study, not a verdict here."));
+ if(r.advanceSpeed_ms<0.5)
+  warns.push(t("تحذير: Va قريبة من الصفر — σ_Va ينفجر حسابياً ويفقد معناه كفحص؛ لا تعتمد عليه قرب Va≈0.",
+   "Warning: Va is near zero — σ_Va blows up arithmetically and loses screening meaning; do not rely on it near Va≈0."));
+ setWarn("pWarn",warns);
+ const pT=[],pE=[],rlo=v.pRpm*0.6,rhi=v.pRpm*1.4;
+ for(let i=0;i<=60;i++){const rpm=rlo+(rhi-rlo)*i/60,rr=propellerCalc({...inp,rpm});
+  pT.push([rpm,rr.thrust_kN]);
+  pE.push([rpm,(rr.openWaterEfficiency!==null&&rr.openWaterEfficiency<=1)?rr.openWaterEfficiency:null]);}
+ const etaPlottable=pE.some(pt=>pt[1]!==null);
+ const propSeries=[{label:t("الدفع kN (KT ثابت موسوم)","Thrust kN (constant KT, labelled)"),pts:pT,marker:[v.pRpm,r.thrust_kN],color:"#7dd3fc"}];
+ if(etaPlottable)propSeries.push({label:t("η₀ (مقصوصة عند ١)","η₀ (clipped at 1)"),pts:pE,axis:2,
+  marker:(r.openWaterEfficiency!==null&&r.openWaterEfficiency<=1)?[v.pRpm,r.openWaterEfficiency]:undefined,color:"#fbbf24"});
+ drawChart($("chartProp"),propSeries,
+  t("سرعة الدوران rpm","Shaft speed rpm"),"kN",etaPlottable?"η₀":undefined,
+  etaPlottable?{refLines:[{y:1,axis:2,label:"η₀=1",color:"#fbbf24"}],
+   note:t("η₀>١ مستحيلة — محذوفة من المنحنى","η₀>1 impossible — excluded from curve")}:undefined);
+}
+/* ---------- Section 4 waves ---------- */
+const WAVE_IDS=["rLambda","rC","rCg","rK","rOmega","rSteep","rOmegaE","rTe","rTn","rRatio","rMag"];
+function computeWaves(){
+ const{vals:v,bad}=collect([["wT",0.1,60],["wH",0,50],["wV",0,60],["wMass",1,1e9],["wAdded",0,5],
+  ["wAwp",1,1e6],["wRho",500,2000],["wZeta",0,2]]);
+ if(bad.length){state.waves=null;clearRes(WAVE_IDS);setWarn("wWarn",[invalidMsg(bad)],true);
+  drawChart($("chartWave"),[],"s","—");return;}
+ const inp={T:v.wT,H:v.wH,Vkn:v.wV,heading:$("wHeading").value,mass:v.wMass,added:v.wAdded,Awp:v.wAwp,rho:v.wRho,zeta:v.wZeta};
+ const r=wavesCalc(inp);
+ if(!finite(r)){state.waves=null;clearRes(WAVE_IDS);
+  setWarn("wWarn",[t("نتائج غير منتهية — قلّل المدخلات.","Non-finite results — reduce the inputs.")],true);
+  drawChart($("chartWave"),[],"s","—");return;}
+ state.waves=r;
+ setRes({rLambda:fmt(r.wavelength_m,2),rC:fmt(r.phaseSpeed_ms,3),rCg:fmt(r.groupSpeed_ms,3),
+  rK:fmt(r.wavenumber_radPerM,5),rOmega:fmt(r.omega_radPerS,4),rSteep:fmt(r.steepness,4),
+  rOmegaE:fmt(r.encounterOmega_radPerS,4),rTe:r.encounterPeriod_s===null?"—":fmt(r.encounterPeriod_s,3),
+  rTn:fmt(r.heaveNaturalPeriod_s,3),rRatio:fmt(r.frequencyRatio,3),rMag:r.responseMagnification===null?"—":fmt(r.responseMagnification,3)});
+ const warns=[t("تكبير M_SDOF نموذج مبسط موسوم — ليس RAO حقيقياً.","M_SDOF magnification is a labelled simplified model — not a real RAO.")];
+ if(r.steepness>1/7)warns.push(t("تحذير: حدة الموجة H/λ فوق حد الانكسار التقريبي ~1/7 لموجة منتظمة — مدخلات غير واقعية لموجة مستقرة.",
+  "Warning: steepness H/λ exceeds the approximate ~1/7 breaking limit for a regular wave — unrealistic inputs for a steady wave."));
+ if(r.encounterOmega_radPerS<0)warns.push(t("تنبيه موجة لاحقة: V>c — السفينة تتجاوز طور الموجة (ωe سالب)؛ Te=2π/|ωe| وr=|ωe|/ωn كما هو معروض.",
+  "Following-sea note: V>c — the ship overtakes the wave phase (ωe negative); Te=2π/|ωe| and r=|ωe|/ωn as shown."));
+ if(r.encounterOmega_radPerS===0)warns.push(t("تحذير: ωe=0 بالضبط (V=c) — السفينة ثابتة على طور الموجة نفسه وTe→∞، لذا دورة اللقاء مخفية.",
+  "Warning: ωe=0 exactly (V=c) — the ship stays on the same wave phase and Te→∞, so the encounter period is hidden."));
+ if(r.responseMagnification===null)warns.push(t("تحذير رنين بتخميد صفري: ζ=0 وr=1 بالضبط — تكبير M_SDOF غير منتهٍ ومخفي، وبقية النتائج باقية؛ أدخل ζ واقعياً.",
+  "Zero-damping resonance warning: ζ=0 and r=1 exactly — M_SDOF magnification is unbounded and hidden, other results remain; enter a realistic ζ."));
+ else if(v.wZeta===0&&Math.abs(r.frequencyRatio-1)<0.02)warns.push(t("تحذير: تخميد صفري قرب الرنين — التكبير ينفجر في نموذج M_SDOF؛ أدخل ζ واقعياً.",
+  "Warning: zero damping near resonance — M_SDOF magnification blows up; enter a realistic ζ."));
+ setWarn("wWarn",warns);
+ const pts=[],tlo=Math.max(0.1,Math.min(2,v.wT*0.8)),thi=Math.min(60,Math.max(20,v.wT*1.2));
+ for(let i=0;i<=120;i++){const T=tlo+(thi-tlo)*i/120,rr=wavesCalc({...inp,T});
+  pts.push([T,rr.responseMagnification===null?null:Math.min(50,rr.responseMagnification)]);}
+ drawChart($("chartWave"),[{label:t("تكبير M_SDOF (مبسط موسوم)","M_SDOF magnification (labelled simplified)"),pts,
+   marker:r.responseMagnification===null?undefined:[v.wT,Math.min(50,r.responseMagnification)],color:"#c084fc"}],
+  t("دورة الموجة s","Wave period s"),t("التكبير","Magnification"),undefined,
+  {yCap:50,note:t("محور التكبير مقصوص عند ٥٠","Magnification axis capped at 50")});
+}
+/* ---------- Section 5 maneuvering ---------- */
+const MAN_IDS=["rRudderF","rYawM","rBerthE","rFenderF"];
+function computeManeuver(){
+ const{vals:v,bad}=collect([["mRudderA",0.01,500],["mCL",-3,3],["mV",0,60],["mLever",0,500],["mRho",500,2000],
+  ["mMass",1,1e9],["mVn",0,5],["mCe",0,3],["mCc",0,3],["mCs",0,3],["mDefl",0.001,10]]);
+ if(bad.length){state.maneuver=null;clearRes(MAN_IDS);setWarn("mWarn",[invalidMsg(bad)],true);
+  drawChart($("chartBerth"),[],"m/s","kJ");return;}
+ const inp={rudderA:v.mRudderA,CL:v.mCL,Vkn:v.mV,lever:v.mLever,rho:v.mRho,mass:v.mMass,Vn:v.mVn,Ce:v.mCe,Cc:v.mCc,Cs:v.mCs,defl:v.mDefl};
+ const r=maneuverCalc(inp);
+ if(!finite(r)){state.maneuver=null;clearRes(MAN_IDS);
+  setWarn("mWarn",[t("نتائج غير منتهية — قلّل المدخلات.","Non-finite results — reduce the inputs.")],true);
+  drawChart($("chartBerth"),[],"m/s","kJ");return;}
+ state.maneuver=r;
+ setRes({rRudderF:fmt(r.rudderForce_kN,1),rYawM:fmt(r.yawMoment_MNm,2),
+  rBerthE:fmt(r.berthingEnergy_kJ,1),rFenderF:fmt(r.fenderReaction_kN,1)});
+ const warns=[t("عوامل Ce/Cc/Cs مدخلات موسومة لا قيم معيارية، ورد فعل المصد تقريب نابض خطي موسوم.",
+  "Ce/Cc/Cs are labelled inputs, not standard values, and fender reaction is a labelled linear-spring approximation.")];
+ if(v.mCL<0)warns.push(t("تنبيه: CL سالب — قوة الدفة وعزم الانحراف معكوسا الإشارة.",
+  "Note: negative CL — rudder force and yaw moment reverse sign."));
+ if(v.mCL>1.5)warns.push(t("تنبيه معقولية: CL > 1.5 — فوق نطاق رفع دفة واقعي عادة (انهيار/stall)؛ القوة موسومة كتقدير بمعاملك.",
+  "Plausibility warning: CL > 1.5 — above a realistic rudder lift range (stall); force is labelled as your-coefficient estimate."));
+ if(v.mCe>1||v.mCc>1||v.mCs>1)warns.push(t("تنبيه معقولية: عامل رسو فوق ١ — عوامل PIANC عادة ≤١؛ الطاقة مضخّمة بمدخلاتك الموسومة.",
+  "Plausibility warning: a berthing factor exceeds 1 — PIANC-style factors are usually ≤1; energy is inflated by your labelled inputs."));
+ if(v.mVn>1)warns.push(t("تنبيه معقولية: Vn > 1 m/s — سرعة اقتراب رسو عالية جداً وغير واقعية عادة لسفينة كبيرة؛ الطاقة موسومة.",
+  "Plausibility warning: Vn > 1 m/s — a very high, usually unrealistic berthing approach velocity for a large ship; energy is labelled."));
+ setWarn("mWarn",warns);
+ const pts=[],vmax=Math.max(v.mVn*2,0.3);
+ for(let i=0;i<=50;i++){const vn=vmax*i/50;pts.push([vn,maneuverCalc({...inp,Vn:vn}).berthingEnergy_kJ]);}
+ drawChart($("chartBerth"),[{label:t("طاقة الرسو kJ","Berthing energy kJ"),pts,marker:[v.mVn,r.berthingEnergy_kJ],color:"#fbbf24"}],
+  t("سرعة الاقتراب العمودية m/s","Normal approach velocity m/s"),"kJ");
+}
+/* ---------- Section 6 sea-trial CSV ---------- */
+const CSV_IDS=["rCsvN","rCsvA","rCsvB","rCsvR2","rCsvRmse","rCsvPred"];
+const SYNTHETIC_CSV="speed_kn,power_kw\n6,475.2\n8,1126.4\n10,2200\n12,3801.6\n14,6036.8\n16,9011.2";
+function csvFail(ar,en){state.csv=null;state.csvRows=null;state.csvError=true;state.synthetic=false;
+ state.csvFitCache=null;state.csvLargeFile=false;
+ clearRes(CSV_IDS);setCsvWarn(ar,en,true);
+ drawChart($("chartCsv"),[],"kn","kW",undefined,{emptyMsg:t("لا بيانات CSV بعد — حلّل ملف CSV للرسم","No CSV data yet — analyse a CSV to plot")});updateDashboard();}
+function updateCsvResults(){
+ const rows=state.csvRows;if(!rows)return;
+ let fit;
+ if(state.csvFitCache&&state.csvFitCache.rows===rows)fit=state.csvFitCache.fit;
+ else{fit=powerLawFit(rows);state.csvFitCache={rows,fit};}
+ if(!fit||![fit.a,fit.b,fit.r2,fit.rmse_kW].every(Number.isFinite)){
+  csvFail("تعذّر الانحدار أو نتائجه غير منتهية — راجع مدى السرعات/القدرات؛ لم تُعرض قيم وهمية.",
+   "Regression failed or produced non-finite results — check the speed/power ranges; no fake values shown.");return;}
+ const{vals:cv,bad}=collect([["csvPredV",0,60,{minEx:true}]]);
+ const pred=bad.length?null:fit.a*Math.pow(cv.csvPredV,fit.b);
+ state.csvPredValid=!bad.length&&pred!==null&&Number.isFinite(pred);
+ state.csv={...fit,acceptedRows:rows.length,rejectedRows:state.csvRejected||0,
+  syntheticSample:state.synthetic,predictionSpeed_kn:bad.length?null:cv.csvPredV,
+  predictedPower_kW:pred!==null&&Number.isFinite(pred)?pred:null};
+ setRes({rCsvN:rows.length+" / "+(state.csvRejected||0),rCsvA:fmt(fit.a,5),rCsvB:fmt(fit.b,4),
+  rCsvR2:fmt(fit.r2,5),rCsvRmse:fmt(fit.rmse_kW,2),
+  rCsvPred:state.csv.predictedPower_kW===null?"—":fmt(state.csv.predictedPower_kW,1)});
+ const warnPairs=[];
+ if(state.csvLargeFile)warnPairs.push(["الملف أكبر من 1 MB — حُلّل مباشرة دون نسخه إلى خانة النص.","File larger than 1 MB — analysed directly without copying it into the text box."]);
+ if(state.synthetic)warnPairs.push(["هذه عيّنة اصطناعية موسومة للتجربة فقط (P=2.2·V³ بالضبط) — ليست قياس سفينة حقيقية.",
+  "This is a labelled synthetic sample for trying the tool (exactly P=2.2·V³) — not a real ship measurement."]);
+ if(state.csvRejected)warnPairs.push(["رُفض "+state.csvRejected+" صفاً (غير رقمي أو دون 10⁻⁶ أو خارج النطاق أو أعمدة خاطئة أو حقل أطول من 1000 حرف) وحُلّلت الصفوف الصالحة فقط.",
+  state.csvRejected+" row(s) rejected (non-numeric, below 1e-6, out of range, wrong columns, or a field over 1000 chars); only valid rows were analysed."]);
+ if(bad.length)warnPairs.push(["سرعة التنبؤ غير صالحة أو خارج النطاق (0,60] kn — التنبؤ مخفي وvalid=false ما دام CSV محمّلاً.",
+  "Prediction speed invalid or out of range (0,60] kn — prediction hidden and valid=false while a CSV is loaded."]);
+ else if(!Number.isFinite(pred))warnPairs.push(["القدرة المتنبأ بها غير منتهية عند هذه السرعة — مخفية وvalid=false.",
+  "Predicted power is non-finite at this speed — hidden and valid=false."]);
+ else if(cv.csvPredV<fit.speedMin_kn||cv.csvPredV>fit.speedMax_kn)
+  warnPairs.push(["تحذير: سرعة التنبؤ خارج مدى البيانات ("+fmt(fit.speedMin_kn,2)+"–"+fmt(fit.speedMax_kn,2)+" kn) — استقراء غير موثوق.",
+   "Warning: prediction speed is outside the data range ("+fmt(fit.speedMin_kn,2)+"–"+fmt(fit.speedMax_kn,2)+" kn) — unreliable extrapolation."]);
+ state.csvWarn={ar:warnPairs.map(w=>w[0]).join(" "),en:warnPairs.map(w=>w[1]).join(" "),isError:false};
+ setWarn("csvWarn",warnPairs.map(w=>t(w[0],w[1])));
+ const fitPts=[],lo=Math.min(fit.speedMin_kn,bad.length?fit.speedMin_kn:cv.csvPredV),
+  hi=Math.max(fit.speedMax_kn,bad.length?fit.speedMax_kn:cv.csvPredV);
+ for(let i=0;i<=60;i++){const s=lo+(hi-lo)*i/60;fitPts.push([s,fit.a*Math.pow(s,fit.b)]);}
+ drawChart($("chartCsv"),[
+  {label:t("نقاط التجارب","Trial points"),pts:rows,scatter:true,color:"#7dd3fc"},
+  {label:t("الملاءمة P=a·Vᵇ","Fit P=a·Vᵇ"),pts:fitPts,color:"#34d399",
+   marker:state.csv.predictedPower_kW===null?undefined:[cv.csvPredV,state.csv.predictedPower_kW]}],
+  t("السرعة kn","Speed kn"),"kW");
+ updateDashboard();
+}
+function analyseCsv(text,synthetic,largeFile){
+ const parsed=parseSeaTrialCsv(text);
+ if(!parsed.ok){
+  const msgs={"too-large":["النص/الملف يتجاوز 5 MB.","Text/file exceeds 5 MB."],
+   "empty":["لا بيانات — الصق speed_kn,power_kw أولاً.","No data — paste speed_kn,power_kw first."],
+   "header":["الترويسة يجب أن تكون speed_kn,power_kw (غير حساسة لحالة الأحرف).","Header must be speed_kn,power_kw (case-insensitive)."],
+   "too-many-rows":["صفوف البيانات تتجاوز الحد "+CSV_MAX_ROWS+".","Data rows exceed the "+CSV_MAX_ROWS+" cap."],
+   "too-few":["تحتاج ٣ صفوف مقبولة على الأقل (مقبولة "+(parsed.accepted||0)+"، مرفوضة "+(parsed.rejected||0)+").",
+    "At least 3 accepted rows are needed (accepted "+(parsed.accepted||0)+", rejected "+(parsed.rejected||0)+")."],
+   "one-speed":["كل السرعات متطابقة — الانحدار مستحيل (مقبولة "+(parsed.accepted||0)+"، مرفوضة "+(parsed.rejected||0)+").",
+    "All speeds identical — regression impossible (accepted "+(parsed.accepted||0)+", rejected "+(parsed.rejected||0)+")."]};
+  const m=msgs[parsed.error]||msgs.empty;csvFail(m[0],m[1]);return;}
+ state.csvRows=parsed.rows;state.csvRejected=parsed.rejected;
+ state.csvError=false;state.synthetic=!!synthetic;state.csvLargeFile=!!largeFile;state.csvFitCache=null;
+ updateCsvResults();
+ if(state.csv)logEv("حُلّلت تجارب بحرية CSV: "+parsed.rows.length+" صفاً مقبولاً، "+parsed.rejected+" مرفوضاً، b="+fmt(state.csv.b,3)+(synthetic?" (عيّنة اصطناعية موسومة)":""),
+  "Sea-trial CSV analysed: "+parsed.rows.length+" accepted, "+parsed.rejected+" rejected, b="+fmt(state.csv.b,3)+(synthetic?" (labelled synthetic sample)":""));
+}
+/* ---------- dashboard + export ---------- */
+function updateDashboard(){
+ for(const k of["hydro","resistance","propeller","waves","maneuver","csv"])
+  if(state[k]&&!finite(state[k]))state[k]=null;
+ const h=state.hydro,r=state.resistance,p=state.propeller,w=state.waves,m=state.maneuver,c=state.csv;
+ kpi("kDisp",h?fmt(h.displacement_t,1):"—");kpi("kGM",h?fmt(h.gm_m,3):"—");
+ kpi("kTPC",h?fmt(h.tpc_tPerCm,3):"—");kpi("kGZ",h?fmt(h.gz_m,3):"—");
+ kpi("kRt",r?fmt(r.totalResistance_kN,1):"—");kpi("kShaft",r?fmt(r.shaftPower_MW,3):"—");
+ kpi("kFn",r?fmt(r.froude,4):"—");kpi("kJ",p?fmt(p.advanceRatio_J,3):"—");
+ kpi("kEta0",p&&p.openWaterEfficiency!==null?fmt(p.openWaterEfficiency,3):"—");
+ kpi("kLambda",w?fmt(w.wavelength_m,1):"—");
+ kpi("kTe",w&&w.encounterPeriod_s!==null?fmt(w.encounterPeriod_s,2):"—");
+ kpi("kRudder",m?fmt(m.rudderForce_kN,1):"—");kpi("kBerth",m?fmt(m.berthingEnergy_kJ,1):"—");
+ kpi("kCsvB",c?fmt(c.b,3):"—");
+ state.valid=!!(h&&r&&!r.lowReynolds&&p&&w&&m&&!state.csvError&&(!state.csv||state.csvPredValid));
+}
+function computeAll(){computeHydro();computeResistance();computePropeller();computeWaves();computeManeuver();
+ if(state.csvRows)updateCsvResults();
+ else{const pr=collect([["csvPredV",0,60,{minEx:true}]]);state.csvPredValid=!pr.bad.length;
+  drawChart($("chartCsv"),[],"kn","kW",undefined,{emptyMsg:t("لا بيانات CSV بعد — حلّل ملف CSV للرسم","No CSV data yet — analyse a CSV to plot")});}
+ updateDashboard();}
+function sanitize(x){
+ if(typeof x==="number")return Number.isFinite(x)?x:null;
+ if(Array.isArray(x))return x.map(sanitize);
+ if(x&&typeof x==="object"){const o={};for(const[k,v]of Object.entries(x))o[k]=sanitize(v);return o;}
+ return x;}
+const INPUT_UNITS={
+ hydrostatics:{L:"length_m",B:"beam_m",T:"draft_m",Cb:"blockCoefficient_Cb",Cwp:"waterplaneCoefficient_Cwp",rho:"rho_kgPerM3",KB:"KB_m",KG:"KG_m",k:"waterplaneInertiaShapeFactor_k",heel:"heel_deg"},
+ resistance:{Vkn:"speed_kn",Lwl:"waterlineLength_m",S:"wettedSurface_m2",nu:"nu_m2PerS",form:"formFactor_1plusK",Cr:"residuaryCoefficient_Cr",allowPct:"allowance_pct",etaD:"etaD",rho:"rho_kgPerM3"},
+ propeller:{Vkn:"speed_kn",D:"diameter_m",P:"pitch_m",rpm:"shaftSpeed_rpm",w:"wakeFraction_w",KT:"KT",KQ:"KQ",h:"shaftImmersion_m",patm:"patm_Pa",pv:"pv_Pa",rho:"rho_kgPerM3"},
+ waves:{T:"wavePeriod_s",H:"waveHeight_m",Vkn:"speed_kn",heading:"heading",mass:"mass_kg",added:"addedMassFraction_a33OverM",Awp:"waterplaneArea_m2",rho:"rho_kgPerM3",zeta:"dampingRatio_zeta"},
+ maneuvering:{rudderA:"rudderArea_m2",CL:"CL",Vkn:"flowSpeed_kn",lever:"leverArm_m",rho:"rho_kgPerM3",mass:"mass_kg",Vn:"normalApproachVelocity_mPerS",Ce:"Ce",Cc:"Cc",Cs:"Cs",defl:"fenderDeflection_m"}};
+function withUnitInputs(section,obj){if(!obj)return null;const map=INPUT_UNITS[section]||{};
+ const inputs={};for(const[k,v]of Object.entries(obj.inputs||{}))inputs[map[k]||k]=v;
+ return{...obj,inputs};}
+function exportData(){return sanitize({lab:"LAB 30 — Marine Engineering & Naval Architecture Lab",
+ developer:"Developer Mortada / المطور مرتضى",exportedAt:new Date().toISOString(),valid:state.valid,
+ syntheticSample:!!(state.csv&&state.csv.syntheticSample),
+ labelledSimplifiedModels:["waterplane inertia I_T=k·L·B³/12 with user k","small-angle GZ≈GM·sinθ",
+  "empirical hull speed 1.34√Lwl(ft)","constant KT/KQ propeller coefficients","cavitation number sigma_Va screening only (blind to blade loading/tip speed)",
+  "deep-water wave relations","M_SDOF response magnification (not an RAO)","user Ce/Cc/Cs berthing factors",
+  "linear-spring fender reaction 2E/δ","descriptive power-law sea-trial fit"],
+ educationalOnly:"Not ship design, classification or safety certification.",
+ csvError:!!state.csvError,
+ warnings:["hWarn","rWarn","pWarn","wWarn","mWarn","csvWarn"].map(id=>$(id).textContent).filter(Boolean),
+ validDefinition:"valid=true only when sections 1-5 inputs are valid, resistance is not low-Reynolds (Re>=1e6), no CSV error, and if a CSV is loaded the prediction speed is valid with a finite prediction.",
+ hydrostatics:withUnitInputs("hydrostatics",state.hydro),resistance:withUnitInputs("resistance",state.resistance),
+ propeller:withUnitInputs("propeller",state.propeller),waves:withUnitInputs("waves",state.waves),
+ maneuvering:withUnitInputs("maneuvering",state.maneuver),seaTrialCsv:state.csv});}
+function download(name,content,type){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;
+ document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);}
+function csvCell(v){let s=v===null||v===undefined?"":String(v);
+ if(!NUM_RE.test(s.trim())&&/^[=+\-@\t\r|%]/.test(s.trimStart()))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';}
+function flatten(obj,prefix,out){for(const[k,v]of Object.entries(obj)){
+ const key=prefix?prefix+"."+k:k;
+ if(v&&typeof v==="object"&&!Array.isArray(v))flatten(v,key,out);
+ else out.push([key,Array.isArray(v)?v.join("; "):v]);}return out;}
+$("expJson").addEventListener("click",()=>{download("lab30-marine-results.json",
+ JSON.stringify(exportData(),null,2),"application/json");logEv("صُدّرت النتائج JSON","Results exported as JSON");});
+$("expCsv").addEventListener("click",()=>{const rows=flatten(exportData(),"",[]);
+ download("lab30-marine-results.csv","\uFEFFkey,value\n"+rows.map(r=>csvCell(r[0])+","+csvCell(r[1])).join("\n"),"text/csv");
+ logEv("صُدّرت النتائج CSV","Results exported as CSV");});
+$("csvAnalyse").addEventListener("click",()=>analyseCsv($("csvText").value,false));
+$("csvSample").addEventListener("click",()=>{$("csvText").value=SYNTHETIC_CSV;analyseCsv(SYNTHETIC_CSV,true);});
+$("csvClear").addEventListener("click",()=>{$("csvText").value="";state.csv=null;state.csvRows=null;
+ state.csvError=false;state.synthetic=false;state.csvWarn=null;state.csvFitCache=null;state.csvLargeFile=false;
+ clearRes(CSV_IDS);setWarn("csvWarn",[]);
+ drawChart($("chartCsv"),[],"kn","kW",undefined,{emptyMsg:t("لا بيانات CSV بعد — حلّل ملف CSV للرسم","No CSV data yet — analyse a CSV to plot")});
+ updateDashboard();logEv("مُسح ملف CSV","CSV cleared");});
+$("csvFile").addEventListener("change",ev=>{const f=ev.target.files[0];if(!f)return;
+ if(f.size>CSV_MAX_BYTES){csvFail("الملف يتجاوز 5 MB.","File exceeds 5 MB.");ev.target.value="";return;}
+ f.text().then(txt=>{const large=f.size>1024*1024;
+   if(!large)$("csvText").value=txt; /* >1MB: analyse directly, do not dump into textarea */
+   analyseCsv(txt,false,large);ev.target.value="";})
+  .catch(()=>{csvFail("تعذّرت قراءة الملف.","Could not read the file.");ev.target.value="";});});
+$("csvText").addEventListener("input",()=>{if(state.csv||state.csvError){
+ state.csv=null;state.csvRows=null;state.csvError=false;state.synthetic=false;state.csvFitCache=null;state.csvLargeFile=false;
+ clearRes(CSV_IDS);
+ setCsvWarn("عُدّل النص بعد التحليل — اضغط «حلّل التجارب البحرية» مجدداً.",
+  "Text edited after analysis — press Analyse sea trials again.");
+ drawChart($("chartCsv"),[],"kn","kW",undefined,{emptyMsg:t("لا بيانات CSV بعد — حلّل ملف CSV للرسم","No CSV data yet — analyse a CSV to plot")});updateDashboard();}});
+let computeQueued=false;
+function queueCompute(){if(computeQueued)return;computeQueued=true;
+ requestAnimationFrame(()=>{computeQueued=false;computeAll();});}
+document.querySelectorAll("section.card input[type=number],section.card select")
+ .forEach(el=>el.addEventListener("input",queueCompute));
+$("wHeading").addEventListener("change",queueCompute);
+/* ---------- language ---------- */
+function setLang(next,announce=true){lang=next;document.documentElement.lang=next;
+ document.documentElement.dir=next==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(el=>{el.textContent=next==="ar"?el.dataset.ar:el.dataset.en;});
+ document.querySelectorAll("[data-ar-ph]").forEach(el=>{el.placeholder=next==="ar"?el.dataset.arPh:el.dataset.enPh;});
+ $("langAr").setAttribute("aria-pressed",String(next==="ar"));
+ $("langEn").setAttribute("aria-pressed",String(next==="en"));
+ try{const u=new URL(location.href);u.searchParams.set("lang",next);history.replaceState(null,"",u);}catch(e){}
+ buildQuick();computeAll();
+ if(!state.csvRows&&state.csvWarn)setWarn("csvWarn",[t(state.csvWarn.ar,state.csvWarn.en)],state.csvWarn.isError);
+ if(announce)logEv("بُدّلت اللغة إلى العربية","Language switched to English");}
+$("langAr").addEventListener("click",()=>setLang("ar"));
+$("langEn").addEventListener("click",()=>setLang("en"));
+let resizeTimer=null;
+window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(computeAll,180);});
+/* ---------- Sabouna AI: local live-data answers (word-boundary topic match) + general service ---------- */
+const sabHistory=[];let sabBusy=false,sabGreeted=false;
+function sabNormalize(s){return " "+s.toLowerCase().replace(/[\u064B-\u065F\u0670]/g,"")
+ .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+ .replace(/[^a-z0-9\u0621-\u064A\u0660-\u0669]+/g," ").replace(/\s+/g," ").trim()+" ";}
+function sabAnswerLang(raw){const ar=(raw.match(/[\u0600-\u06FF]/g)||[]).length;
+ const en=(raw.match(/[A-Za-z]/g)||[]).length;
+ return ar>en?"ar":en>ar?"en":lang;}
+function sabLocal(raw){
+ const q=sabNormalize(raw);
+ const tt=(ar,en)=>sabAnswerLang(raw)==="ar"?ar:en;
+ const has=(...ws)=>ws.some(w=>q.includes(" "+sabNormalize(w).trim()+" "));
+ const h=state.hydro,r=state.resistance,p=state.propeller,w=state.waves,m=state.maneuver,c=state.csv;
+ const noData=tt("صحّح مدخلات القسم أولاً ثم اسألني مجدداً.","Fix that section's inputs first, then ask me again.");
+ /* generic topics that must go to the general service, never hijacked */
+ const EXCLUDE=["electrical resistance","political stability","wave particle","wave-particle",
+  "export photos","export photo","phone buy","buy phone","buy a phone","contact lens","contact lenses",
+  "regression to the mean","regression to mean","المقاومة الكهربائية","مقاومة كهربائية","استقرار الأسعار",
+  "الاستقرار السياسي","موجة حر","موجة حارة","ضغط الدم","حدود العراق","لوحة مفاتيح","نموذج ذكاء",
+  "ذكاء اصطناعي","سعر الهاتف","شراء هاتف","عدسات لاصقة"];
+ if(EXCLUDE.some(x=>q.includes(" "+sabNormalize(x).trim()+" ")))return null;
+ const quickExact=typeof QUICK!=="undefined"&&QUICK.some(pair=>
+  q.trim()===sabNormalize(pair[0]).trim()||q.trim()===sabNormalize(pair[1]).trim());
+ const labCtx=quickExact||has("مختبر","المختبر","سفينة","السفينة","بدن","بحري","بحرية","رفاص","الرفاص",
+  "دفة","الدفة","رسو","الرسو","مصد","هيدروستاتيكا","ميتاسنتر","تكهف","انزلاق","غاطس","ازاحة","الإزاحة",
+  "فرود","lab","ship","vessel","hull","marine","naval","propeller","propellers","rudder","berthing",
+  "fender","cavitation","hydrostatics","metacentric","seakeeping","heave","gm","tpc","gz","ittc",
+  "kt","kq","csv","sdof","rao","pianc","sea trial","sea trials","تجارب بحرية");
+ if(has("من صنعك","من صانعك","صانعك","من طورك","من عملك","من انشاك","who made you","who developed you","who created you","your developer","your creator"))
+  return tt("أنا صابونة AI، صنعني وطوّرني المطور مرتضى / Developer Mortada.",
+           "I am Sabouna AI, made and developed by Developer Mortada / المطور مرتضى.");
+ if(has("اسمك","من انت","your name","who are you"))
+  return tt("أنا صابونة AI، مساعدة هذا المختبر. اسألني عن الاستقرار GM، المقاومة والقدرة، الرفّاص، الأمواج، الدفة والرسو، أو ملف CSV.",
+           "I am Sabouna AI, this lab's assistant. Ask me about GM stability, resistance and power, the propeller, waves, rudder and berthing, or the CSV.");
+ if(has("تواصل","انستغرام","انستقرام","هاتف","contact","instagram","phone")&&
+    (labCtx||has("مطور","المطور","مرتضى","developer","mortada","hd34")))
+  return tt("تواصل المطور مرتضى: إنستغرام @hd34، هاتف +17633422732 و+447576061496.",
+           "Developer Mortada contact: Instagram @hd34, phone +17633422732 and +447576061496.");
+ if(has("رفاص","الرفاص","تكهف","انزلاق","دفع","عزم","propeller","propellers","cavitation","thrust","torque","kt","kq")||
+    (has("slip")&&labCtx)){
+  if(!p)return noData;
+  return tt("من بياناتك الحية: Va "+fmt(p.advanceSpeed_ms,3)+" m/s، J "+fmt(p.advanceRatio_J,4)+"، P/D "+fmt(p.pitchRatio_PD,3)+"، انزلاق ظاهري "+fmt(p.apparentSlip*100,2)+"% وحقيقي "+fmt(p.realSlip*100,2)+"%، دفع "+fmt(p.thrust_kN,1)+" kN، عزم "+fmt(p.torque_kNm,1)+" kN·m، قدرة ممتصة "+fmt(p.absorbedPower_MW,3)+" MW، η₀ "+(p.openWaterEfficiency===null?"غير معرّفة":fmt(p.openWaterEfficiency,4))+"، σ_Va فحص أولي "+(p.cavitationNumber_sigmaVa===null?"—":fmt(p.cavitationNumber_sigmaVa,3))+".",
+           "From your live data: Va "+fmt(p.advanceSpeed_ms,3)+" m/s, J "+fmt(p.advanceRatio_J,4)+", P/D "+fmt(p.pitchRatio_PD,3)+", apparent slip "+fmt(p.apparentSlip*100,2)+"% and real "+fmt(p.realSlip*100,2)+"%, thrust "+fmt(p.thrust_kN,1)+" kN, torque "+fmt(p.torque_kNm,1)+" kN·m, absorbed power "+fmt(p.absorbedPower_MW,3)+" MW, η₀ "+(p.openWaterEfficiency===null?"undefined":fmt(p.openWaterEfficiency,4))+", screening σ_Va "+(p.cavitationNumber_sigmaVa===null?"—":fmt(p.cavitationNumber_sigmaVa,3))+".");}
+ if(has("هيدروستاتيكا","ميتاسنتر","ازاحة","الإزاحة","غاطس","gm","tpc","gz","hydrostatics","metacentric","displacement")||
+    (has("استقرار","الاستقرار","stability")&&labCtx)||has("ارتفاع الميتاسنتر")){
+  if(!h)return noData;
+  return tt("من بياناتك الحية: حجم إزاحة "+fmt(h.volume_m3,1)+" m³، إزاحة "+fmt(h.displacement_t,1)+" t، TPC "+fmt(h.tpc_tPerCm,3)+" t/cm، FWA "+fmt(h.fwa_mm,1)+" mm، BM "+fmt(h.bm_m,3)+" m، GM "+fmt(h.gm_m,3)+" m ("+(h.stable?"مستقر ابتدائياً":"غير مستقر ابتدائياً")+ ")، GZ تقريب زاوية صغيرة "+fmt(h.gz_m,3)+" m، عزم استقامة "+fmt(h.rightingMoment_MNm,2)+" MN·m.",
+           "From your live data: displaced volume "+fmt(h.volume_m3,1)+" m³, displacement "+fmt(h.displacement_t,1)+" t, TPC "+fmt(h.tpc_tPerCm,3)+" t/cm, FWA "+fmt(h.fwa_mm,1)+" mm, BM "+fmt(h.bm_m,3)+" m, GM "+fmt(h.gm_m,3)+" m ("+(h.stable?"initially stable":"initially unstable")+"), small-angle GZ "+fmt(h.gz_m,3)+" m, righting moment "+fmt(h.rightingMoment_MNm,2)+" MN·m.");}
+ if(has("قدرة","القدرة","قدرة العمود","power","shaft","shaft power","فرود","froude","ittc","hull speed","سرعة البدن")||
+    (has("مقاومة","المقاومة","resistance","احتكاك","friction")&&labCtx)){
+  if(!r)return noData;
+  return tt("من بياناتك الحية: Re "+fmt(r.reynolds,3)+(r.lowReynolds?" (تحت 10⁶ — مُعلَّم غير صالح لنظام ITTC المضطرب)":"")+"، Cf (ITTC-57) "+fmt(r.cf,6)+"، مقاومة كلية "+fmt(r.totalResistance_kN,1)+" kN، قدرة فعالة "+fmt(r.effectivePower_MW,3)+" MW، قدرة عمود "+fmt(r.shaftPower_MW,3)+" MW، Fn "+fmt(r.froude,4)+"، سرعة بدن تجريبية موسومة "+fmt(r.empiricalHullSpeed_kn,2)+" kn.",
+           "From your live data: Re "+fmt(r.reynolds,3)+(r.lowReynolds?" (below 1e6 — flagged invalid for the ITTC turbulent regime)":"")+", Cf (ITTC-57) "+fmt(r.cf,6)+", total resistance "+fmt(r.totalResistance_kN,1)+" kN, effective power "+fmt(r.effectivePower_MW,3)+" MW, shaft power "+fmt(r.shaftPower_MW,3)+" MW, Fn "+fmt(r.froude,4)+", labelled empirical hull speed "+fmt(r.empiricalHullSpeed_kn,2)+" kn.");}
+ if(has("seakeeping","heave","حركة السفينة","ارتفاع الموجة","طول الموجة","ارتفاعها")||
+    (has("موجة","الموجة","امواج","الأمواج","wave","waves","encounter")&&
+     (labCtx||has("ارتفاع","height","period","دورة","لقاء","steepness","حدة","sea","بحر")))){
+  if(!w)return noData;
+  return tt("من بياناتك الحية: λ "+fmt(w.wavelength_m,2)+" m، c "+fmt(w.phaseSpeed_ms,3)+" m/s، حدة H/λ "+fmt(w.steepness,4)+" (انكسار تقريبي ~1/7)، دورة لقاء "+(w.encounterPeriod_s===null?"∞ (ωe=0)":fmt(w.encounterPeriod_s,3)+" s")+"، دورة ارتفاع طبيعية "+fmt(w.heaveNaturalPeriod_s,3)+" s، تكبير M_SDOF مبسط موسوم "+(w.responseMagnification===null?"غير منتهٍ عند رنين ζ=0":fmt(w.responseMagnification,3))+" (ليس RAO).",
+           "From your live data: λ "+fmt(w.wavelength_m,2)+" m, c "+fmt(w.phaseSpeed_ms,3)+" m/s, steepness H/λ "+fmt(w.steepness,4)+" (approx. breaking ~1/7), encounter period "+(w.encounterPeriod_s===null?"∞ (ωe=0)":fmt(w.encounterPeriod_s,3)+" s")+", heave natural period "+fmt(w.heaveNaturalPeriod_s,3)+" s, labelled simplified M_SDOF magnification "+(w.responseMagnification===null?"unbounded at ζ=0 resonance":fmt(w.responseMagnification,3))+" (not an RAO).");}
+ if(has("دفة","الدفة","رسو","الرسو","مصد","rudder","berthing","fender")||(has("yaw")&&labCtx)){
+  if(!m)return noData;
+  return tt("من بياناتك الحية: قوة دفة "+fmt(m.rudderForce_kN,1)+" kN، عزم انحراف "+fmt(m.yawMoment_MNm,2)+" MN·m، طاقة رسو "+fmt(m.berthingEnergy_kJ,1)+" kJ بعوامل موسومة (Cm محذوف)، رد فعل مصد تقريب خطي موسوم "+fmt(m.fenderReaction_kN,1)+" kN.",
+           "From your live data: rudder force "+fmt(m.rudderForce_kN,1)+" kN, yaw moment "+fmt(m.yawMoment_MNm,2)+" MN·m, berthing energy "+fmt(m.berthingEnergy_kJ,1)+" kJ with labelled factors (Cm omitted), labelled linear-approx. fender reaction "+fmt(m.fenderReaction_kN,1)+" kN.");}
+ if(has("csv","تجارب بحرية","sea trial","sea trials")||
+    (has("انحدار","regression")&&labCtx)||
+    (has("عينة","sample")&&(labCtx||has("اصطناعية","synthetic")))){
+  if(!c)return tt("لا ملف CSV محللاً بعد: الصق speed_kn,power_kw في القسم ٦ واضغط «حلّل»، أو جرّب العيّنة الاصطناعية الموسومة.",
+   "No CSV analysed yet: paste speed_kn,power_kw in Section 6 and press Analyse, or try the labelled synthetic sample.");
+  return tt("من ملف CSV المحلل"+(c.syntheticSample?" (عيّنة اصطناعية موسومة)":"")+": "+c.acceptedRows+" صفاً مقبولاً و"+c.rejectedRows+" مرفوضاً، P="+fmt(c.a,5)+"·V^"+fmt(c.b,4)+"، R² "+fmt(c.r2,5)+"، RMSE "+fmt(c.rmse_kW,2)+" kW، تنبؤ "+(c.predictedPower_kW===null?"—":fmt(c.predictedPower_kW,1)+" kW")+".",
+           "From the analysed CSV"+(c.syntheticSample?" (labelled synthetic sample)":"")+": "+c.acceptedRows+" accepted and "+c.rejectedRows+" rejected rows, P="+fmt(c.a,5)+"·V^"+fmt(c.b,4)+", R² "+fmt(c.r2,5)+", RMSE "+fmt(c.rmse_kW,2)+" kW, prediction "+(c.predictedPower_kW===null?"—":fmt(c.predictedPower_kW,1)+" kW")+".");}
+ if(has("مراجع","معادلات","references","equations")&&labCtx)
+  return tt("المراجع: Principles of Naval Architecture (SNAME)، Molland وآخرون Ship Resistance and Propulsion، خط ITTC-57، Faltinsen لأمواج وحركة السفن، ومفاهيم PIANC للرسو تعليمياً. التفاصيل في قسم المعادلات والمراجع وdocs/REFERENCES.md.",
+           "References: Principles of Naval Architecture (SNAME), Molland et al. Ship Resistance and Propulsion, the ITTC-57 line, Faltinsen for waves and motions, and PIANC berthing concepts educationally. See the equations/references section and docs/REFERENCES.md.");
+ if(has("تصدير","export")&&labCtx)
+  return tt("صدّر من لوحة التحكم: زر JSON أو CSV — يشمل المدخلات بوحداتها والنتائج وعلم valid والتحذيرات والنماذج المبسطة الموسومة.",
+           "Export from the dashboard: JSON or CSV button — includes unit-labelled inputs, results, valid flag, warnings and labelled simplified models.");
+ if((has("كيف استخدم","طريقة الاستخدام","how to use","how do i use"))&&labCtx)
+  return tt("غيّر أي مدخل فتتحدث لوحة التحكم والرسوم فوراً. الأقسام: ١ هيدروستاتيكا واستقرار، ٢ مقاومة وقدرة، ٣ رفّاص، ٤ أمواج وحركة، ٥ مناورة ورسو، ٦ تجارب بحرية CSV (الصق ثم «حلّل»). صدّر JSON/CSV من اللوحة.",
+           "Change any input and the dashboard and plots update instantly. Sections: 1 hydrostatics/stability, 2 resistance/power, 3 propeller, 4 waves/seakeeping, 5 maneuvering/berthing, 6 sea-trial CSV (paste then Analyse). Export JSON/CSV from the dashboard.");
+ if((has("حدود","نموذج","دقة","limits","model","accurate"))&&labCtx)
+  return tt("النماذج المبسطة/التجريبية موسومة: I_T بمعامل k، GZ زاوية صغيرة، سرعة بدن 1.34√Lwl، KT/KQ ثابتان، σ_Va فحص أولي، M_SDOF ليس RAO، عوامل رسو مدخلاتك مع حذف Cm، مصد خطي. تعليمي فقط — ليس تصميم سفن ولا تصنيفاً ولا شهادة سلامة. التفاصيل docs/MODEL_LIMITS.md.",
+           "Labelled simplified/empirical models: I_T via factor k, small-angle GZ, hull speed 1.34√Lwl, constant KT/KQ, screening σ_Va, M_SDOF not an RAO, your berthing factors with Cm omitted, linear fender. Educational only — not ship design, classification or safety certification. See docs/MODEL_LIMITS.md.");
+ if((has("لوحة","مؤشر","dashboard","kpi","kpis"))&&labCtx)
+  return tt("لوحة التحكم الحية الآن: إزاحة "+(h?fmt(h.displacement_t,1)+" t":"—")+"، GM "+(h?fmt(h.gm_m,3)+" m":"—")+"، مقاومة "+(r?fmt(r.totalResistance_kN,1)+" kN":"—")+"، قدرة عمود "+(r?fmt(r.shaftPower_MW,3)+" MW":"—")+"، Fn "+(r?fmt(r.froude,4):"—")+"، J "+(p?fmt(p.advanceRatio_J,3):"—")+"، η₀ "+(p&&p.openWaterEfficiency!==null?fmt(p.openWaterEfficiency,3):"—")+"، λ "+(w?fmt(w.wavelength_m,1)+" m":"—")+"، قوة دفة "+(m?fmt(m.rudderForce_kN,1)+" kN":"—")+"، طاقة رسو "+(m?fmt(m.berthingEnergy_kJ,1)+" kJ":"—")+"، أس CSV b "+(c?fmt(c.b,3):"—")+".",
+           "Live dashboard now: displacement "+(h?fmt(h.displacement_t,1)+" t":"—")+", GM "+(h?fmt(h.gm_m,3)+" m":"—")+", resistance "+(r?fmt(r.totalResistance_kN,1)+" kN":"—")+", shaft power "+(r?fmt(r.shaftPower_MW,3)+" MW":"—")+", Fn "+(r?fmt(r.froude,4):"—")+", J "+(p?fmt(p.advanceRatio_J,3):"—")+", η₀ "+(p&&p.openWaterEfficiency!==null?fmt(p.openWaterEfficiency,3):"—")+", λ "+(w?fmt(w.wavelength_m,1)+" m":"—")+", rudder force "+(m?fmt(m.rudderForce_kN,1)+" kN":"—")+", berthing energy "+(m?fmt(m.berthingEnergy_kJ,1)+" kJ":"—")+", CSV exponent b "+(c?fmt(c.b,3):"—")+".");
+ return null;
+}
+const QUICK=[["الاستقرار وGM؟","Stability & GM?"],["المقاومة وقدرة العمود؟","Resistance & shaft power?"],
+ ["الرفّاص والتكهف؟","Propeller & cavitation?"],["الأمواج والحركة؟","Waves & seakeeping?"],
+ ["الدفة والرسو؟","Rudder & berthing?"],["كيف أستخدم المختبر؟","How do I use this lab?"]];
+function buildQuick(){const q=$("sabQuick");if(!q)return;q.innerHTML="";
+ QUICK.forEach(pair=>{const b=document.createElement("button");b.type="button";
+  b.textContent=lang==="ar"?pair[0]:pair[1];
+  b.addEventListener("click",()=>sabAsk(b.textContent));q.appendChild(b);});}
+function sabMsg(text,who){const box=$("sabMsgs");const d=document.createElement("div");
+ d.className="msg "+(who==="user"?"user":"bot");d.dir="auto";d.textContent=text;box.appendChild(d);
+ box.scrollTop=box.scrollHeight;return d;}
+async function sabAsk(text){
+ const clean=text.trim();if(!clean)return;
+ const local=sabLocal(clean);
+ if(!local&&sabBusy){sabMsg(t("انتظر لحظة — صابونة تجيب عن سؤال سابق. سؤالك باقٍ في خانة الإدخال.",
+  "Please wait — Sabouna is answering a previous question. Your question stays in the input box."),"sab");return;}
+ sabMsg(clean,"user");$("sabInput").value="";
+ if(local){sabMsg(local,"sab");return;}
+ sabBusy=true;
+ const thinking=sabMsg(t("صابونة تفكّر…","Sabouna is thinking…"),"sab");
+ let timer=null;
+ try{
+  const ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+  timer=ctrl?setTimeout(()=>ctrl.abort(),15000):null;
+  const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",
+   headers:{"Content-Type":"application/json"},signal:ctrl?ctrl.signal:undefined,
+   body:JSON.stringify({message:clean,project:"lab-marine-naval",lang:sabAnswerLang(clean),history:sabHistory.slice(-10)})});
+  let data=null;try{data=await res.json();}catch(e){}
+  if(res.ok&&data&&typeof data.reply==="string"&&data.reply.trim()){
+   thinking.textContent=data.reply;
+   sabHistory.push({role:"user",content:clean},{role:"assistant",content:data.reply});
+   while(sabHistory.length>20)sabHistory.shift();
+  }else{
+   thinking.textContent=(data&&typeof data.error==="string"&&data.error.trim())?data.error:
+    t("خدمة صابونة العامة غير متاحة الآن — أسئلة المختبر والبيانات الحية تُجاب محلياً. جرّب: الاستقرار، المقاومة، الرفّاص، الأمواج، الرسو.",
+      "Sabouna's general service is unavailable right now — lab and live-data questions are answered locally. Try: stability, resistance, propeller, waves, berthing.");
+  }
+ }catch(e){
+  thinking.textContent=t("تعذّر الاتصال بخدمة صابونة العامة أو انتهت مهلتها — أسئلة المختبر والبيانات الحية تُجاب محلياً دون اتصال.",
+   "Could not reach Sabouna's general service or it timed out — lab and live-data questions are answered locally offline.");
+ }finally{if(timer)clearTimeout(timer);sabBusy=false;$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;}
+}
+$("sabBtn").addEventListener("click",()=>{const p=$("sabPanel"),open=!p.classList.contains("open");
+ p.classList.toggle("open",open);$("sabBtn").setAttribute("aria-expanded",String(open));
+ if(open){if(!sabGreeted){sabGreeted=true;
+   sabMsg(t("مرحباً! أنا صابونة AI، صنعني وطوّرني المطور مرتضى. اسألني عن بياناتك الحية: الاستقرار GM، المقاومة والقدرة، الرفّاص، الأمواج، الدفة والرسو، أو ملف CSV. تعليمي فقط.",
+            "Hi! I am Sabouna AI, made and developed by Developer Mortada. Ask me about your live data: GM stability, resistance and power, propeller, waves, rudder and berthing, or the CSV. Educational only."),"sab");}
+  $("sabInput").focus();logEv("فُتحت صابونة AI","Sabouna AI opened");}});
+$("sabClose").addEventListener("click",()=>{$("sabPanel").classList.remove("open");
+ $("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sabPanel").classList.contains("open")){
+ const hadFocus=$("sabPanel").contains(document.activeElement);
+ $("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");
+ if(hadFocus)$("sabBtn").focus();}});
+$("sabForm").addEventListener("submit",e=>{e.preventDefault();sabAsk($("sabInput").value);});
+/* eyes follow pointer/touch */
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+let eyeX=innerWidth/2,eyeY=innerHeight/2,eyeRaf=false;
+function moveEyes(){eyeRaf=false;if(reducedMotion.matches)return;
+ const btn=$("sabBtn"),r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const dx=eyeX-cx,dy=eyeY-cy,dist=Math.hypot(dx,dy)||1,max=3.4;
+ const px=dx/dist*Math.min(max,dist/40),py=dy/dist*Math.min(max,dist/40);
+ document.querySelectorAll(".pupil").forEach(p=>p.style.transform="translate("+px+"px,"+py+"px)");}
+function queueEyes(x,y){if(reducedMotion.matches)return;eyeX=x;eyeY=y;
+ if(!eyeRaf){eyeRaf=true;requestAnimationFrame(moveEyes);}}
+addEventListener("pointermove",e=>queueEyes(e.clientX,e.clientY),{passive:true});
+addEventListener("pointerdown",e=>queueEyes(e.clientX,e.clientY),{passive:true});
+addEventListener("touchmove",e=>{if(e.touches[0])queueEyes(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+/* ---------- hero: living marine scene (animation v2, visible immediately, no touch needed) ---------- */
+(function hero(){
+ const cv=$("heroCanvas");if(!cv)return;const ctx=cv.getContext("2d");if(!ctx)return;
+ let W=0,H=0,t0=performance.now();
+ function size(){const dpr=Math.min(window.devicePixelRatio||1,1.5);
+  W=cv.clientWidth||600;H=cv.clientHeight||300;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+ size();addEventListener("resize",()=>{size();if(reducedMotion.matches)draw(0);});
+ function draw(now){
+  const tt=(now-t0)/1000;
+  const sky=ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,"#071228");sky.addColorStop(.62,"#0a1e3d");sky.addColorStop(1,"#06283a");
+  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  /* stars / spray dots */
+  ctx.fillStyle="rgba(190,230,255,.8)";
+  for(let i=0;i<46;i++){const x=(i*97.3)%W,y=(i*53.7)%(H*.52),tw=.35+.65*Math.abs(Math.sin(tt*1.4+i));
+   ctx.globalAlpha=tw*.8;ctx.beginPath();ctx.arc(x,y,1.3,0,7);ctx.fill();}
+  ctx.globalAlpha=1;
+  /* moon */
+  const mx=W*.86,my=H*.2;
+  const glow=ctx.createRadialGradient(mx,my,4,mx,my,64);
+  glow.addColorStop(0,"rgba(190,240,255,.85)");glow.addColorStop(1,"rgba(190,240,255,0)");
+  ctx.fillStyle=glow;ctx.beginPath();ctx.arc(mx,my,64,0,7);ctx.fill();
+  ctx.fillStyle="#e8f7ff";ctx.beginPath();ctx.arc(mx,my,17,0,7);ctx.fill();
+  const seaY=H*.66,bob=reducedMotion.matches?0:Math.sin(tt*1.15)*4,pitch=reducedMotion.matches?0:Math.sin(tt*1.15+.6)*.012;
+  /* ship */
+  const sx=W*.5,sy=seaY-6+bob,sc=Math.min(W,760)/760;
+  ctx.save();ctx.translate(sx,sy);ctx.rotate(pitch);ctx.scale(sc,sc);
+  ctx.fillStyle="#12294d";ctx.strokeStyle="rgba(125,211,252,.85)";ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(-215,-34);ctx.lineTo(185,-34);ctx.lineTo(238,-8);ctx.lineTo(196,26);
+  ctx.lineTo(-168,26);ctx.lineTo(-215,-34);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle="#34d399";ctx.fillRect(-215,-40,430,6);
+  /* containers */
+  const cols=["#0e7490","#6d28d9","#047857","#155e75","#7c3aed"];
+  for(let i=0;i<5;i++){ctx.fillStyle=cols[i];ctx.globalAlpha=.9;
+   ctx.fillRect(-150+i*52,-78,46,36);ctx.globalAlpha=1;
+   ctx.strokeStyle="rgba(220,245,255,.35)";ctx.strokeRect(-150+i*52,-78,46,36);}
+  /* superstructure + funnel */
+  ctx.fillStyle="#dbeafe";ctx.fillRect(118,-104,58,64);
+  ctx.fillStyle="#0ea5e9";for(let r2=0;r2<3;r2++)for(let c2=0;c2<3;c2++)ctx.fillRect(126+c2*16,-96+r2*17,10,9);
+  ctx.fillStyle="#1e3a5f";ctx.fillRect(88,-96,20,56);
+  ctx.fillStyle="#ef4444";ctx.beginPath();ctx.arc(98,-102,7,0,7);ctx.fill();
+  /* mast + radar sweep */
+  ctx.strokeStyle="#7dd3fc";ctx.beginPath();ctx.moveTo(147,-104);ctx.lineTo(147,-140);ctx.stroke();
+  const ra=reducedMotion.matches?.7:tt*1.8;
+  ctx.strokeStyle="rgba(52,211,153,.9)";ctx.beginPath();ctx.moveTo(147,-140);
+  ctx.lineTo(147+Math.cos(ra)*30,-140+Math.sin(ra)*10);ctx.stroke();
+  /* portholes */
+  ctx.fillStyle="#fde68a";
+  for(let i=0;i<9;i++){ctx.beginPath();ctx.arc(-180+i*44,-8,3.4,0,7);ctx.fill();}
+  /* propeller wash */
+  ctx.strokeStyle="rgba(125,211,252,.75)";ctx.lineWidth=2.4;
+  for(let i=0;i<3;i++){ctx.beginPath();
+   ctx.arc(-196,30,10+i*9,Math.PI*.15,Math.PI*.85);ctx.stroke();}
+  ctx.restore();
+  /* wave layers */
+  const layers=[["rgba(14,116,144,.55)",0,9,.9],["rgba(8,145,178,.5)",16,12,1.25],["rgba(52,211,153,.34)",34,8,1.6]];
+  layers.forEach(([col,off,amp,sp],li)=>{
+   ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,H);
+   for(let x=0;x<=W;x+=6){
+    const y=seaY+off+Math.sin(x*.016+(reducedMotion.matches?0:tt*sp)+li*1.7)*amp
+     +Math.sin(x*.041-(reducedMotion.matches?0:tt*sp*.7))*amp*.35;
+    ctx.lineTo(x,y);}
+   ctx.lineTo(W,H);ctx.closePath();ctx.fill();});
+  /* foam sparkles */
+  ctx.fillStyle="rgba(224,242,254,.85)";
+  for(let i=0;i<26;i++){const x=((i*137.5)+(reducedMotion.matches?0:tt*36*(1+i%3*.3)))%(W+30)-15;
+   const y=seaY+8+(i*29)%Math.max(20,H-seaY-16);
+   ctx.globalAlpha=.35+.5*Math.abs(Math.sin(tt*2+i));ctx.beginPath();ctx.arc(x,y,1.8,0,7);ctx.fill();}
+  ctx.globalAlpha=1;
+ }
+ if(reducedMotion.matches){draw(0);}
+ else{let heroVisible=true,heroRaf=null;
+  const loop=now=>{heroRaf=null;if(!heroVisible)return;
+   if(!document.hidden)draw(now);heroRaf=requestAnimationFrame(loop);};
+  heroRaf=requestAnimationFrame(loop);
+  if(typeof IntersectionObserver!=="undefined"){
+   new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;
+    if(heroVisible&&heroRaf===null)heroRaf=requestAnimationFrame(loop);},
+    {threshold:0.01}).observe(cv);}}
+})();
+/* scroll progress */
+addEventListener("scroll",()=>{const el=$("scrollProg");if(!el)return;
+ const max=document.documentElement.scrollHeight-innerHeight;
+ el.style.transform="scaleX("+(max>0?Math.min(1,scrollY/max):0)+")";},{passive:true});
+/* init */
+buildQuick();
+const qLang=new URLSearchParams(location.search).get("lang");
+setLang(qLang&&qLang.toLowerCase().startsWith("en")?"en":"ar",false);
+logEv("حُمّل مختبر الهندسة البحرية ومعمارية السفن — ١٤ مؤشراً حياً","Marine Engineering & Naval Architecture Lab loaded — 14 live indicators");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 30 — Marine Engineering & Naval Architecture Lab"
+abstract: "Interactive bilingual educational university lab (MURTAZA ENGINEERING & TECHNOLOGY LABS): hydrostatics and initial stability with labelled waterplane-inertia factor and small-angle GZ, ITTC-57 resistance and powering with user residuary coefficient and labelled empirical hull speed, propeller advance ratio, slip, thrust/torque and open-water efficiency from user KT/KQ with labelled cavitation screening, deep-water wave relations with encounter frequency and labelled simplified SDOF heave response, rudder force and berthing energy with labelled user factors and linear fender approximation, and strict sea-trial speed-power CSV log-log regression. Simplified and empirical models are labelled with documented limits. Educational only: not ship design, classification or safety certification."
+type: software
+authors:
+  - name: "Mortada"
+    alias: "Developer Mortada / المطور مرتضى"
+version: "1.0.0"
+date-released: "2026-12-26"
+url: "https://murtaza-omr.github.io/lab-marine-naval/"
+repository-code: "https://github.com/Murtaza-omr/lab-marine-naval"
+license: MIT
+keywords:
+  - marine engineering
+  - naval architecture
+  - hydrostatics
+  - ship stability
+  - ITTC-57
+  - propeller
+  - seakeeping
+  - berthing energy
